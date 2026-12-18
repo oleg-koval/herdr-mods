@@ -11,8 +11,8 @@ const repo = (full, extra = {}) => {
   return { full, owner, name, description: "", pushedAt: "", ...extra };
 };
 const repos = [
-  repo("acme-co/web-integrations", { pushedAt: "2026-11-20" }),
-  repo("acme-co/web-live", { pushedAt: "2026-11-25" }),
+  repo("acme-co/web-atlas", { pushedAt: "2026-11-20" }),
+  repo("acme-co/web-lab", { pushedAt: "2026-11-25" }),
   repo("acme-co/cobweb-tools", { pushedAt: "2026-01-01" }),
   repo("oleg-koval/herdr-mods", { pushedAt: "2026-11-26" }),
   repo("oleg-koval/ai-dotfiles", { pushedAt: "2026-11-24" }),
@@ -36,7 +36,7 @@ test("isStale: missing or older than the TTL", () => {
 });
 
 test("ownerRepoOf reads https, ssh and scp-style remotes", () => {
-  assert.equal(ownerRepoOf("https://github.com/acme-co/web-live.git"), "acme-co/web-live");
+  assert.equal(ownerRepoOf("https://github.com/acme-co/web-lab.git"), "acme-co/web-lab");
   assert.equal(ownerRepoOf("git@github.com:oleg-koval/herdr-mods.git"), "oleg-koval/herdr-mods");
   assert.equal(ownerRepoOf("ssh://git@github.com/oleg-koval/x/"), "oleg-koval/x");
   assert.equal(ownerRepoOf(""), null);
@@ -44,16 +44,16 @@ test("ownerRepoOf reads https, ssh and scp-style remotes", () => {
 
 test("parseLocalIndex picks the checkout named like the repo, then a main checkout", () => {
   const out = [
-    "/h/work/web-live-1247\thttps://github.com/acme-co/web-live.git\td",
-    "/h/work/web-live/\tgit@github.com:acme-co/web-live.git\td",
-    "/h/work/web-1488-pr891\thttps://github.com/acme-co/web-integrations\tf",
-    "/h/work/web-int-main\thttps://github.com/acme-co/web-integrations\td",
+    "/h/work/web-lab-31\thttps://github.com/acme-co/web-lab.git\td",
+    "/h/work/web-lab/\tgit@github.com:acme-co/web-lab.git\td",
+    "/h/work/web-42-pr7\thttps://github.com/acme-co/web-atlas\tf",
+    "/h/work/web-atlas-main\thttps://github.com/acme-co/web-atlas\td",
     "/h/scratch\t",
     "",
   ].join("\n");
   assert.deepEqual(parseLocalIndex(out), {
-    "acme-co/web-live": "/h/work/web-live",
-    "acme-co/web-integrations": "/h/work/web-int-main",
+    "acme-co/web-lab": "/h/work/web-lab",
+    "acme-co/web-atlas": "/h/work/web-atlas-main",
   });
 });
 
@@ -108,9 +108,9 @@ test("expandHome only rewrites a leading ~", () => {
 });
 
 test("repoFolder: the local checkout, else a clone target by owner, else cloneDir", () => {
-  const index = { "acme-co/web-live": "/h/work/web-live" };
-  assert.deepEqual(repoFolder(repos[1], index, config), { folder: "/h/work/web-live", cloned: true });
-  assert.deepEqual(repoFolder(repos[0], index, config), { folder: "/h/work/web-integrations", cloned: false });
+  const index = { "acme-co/web-lab": "/h/work/web-lab" };
+  assert.deepEqual(repoFolder(repos[1], index, config), { folder: "/h/work/web-lab", cloned: true });
+  assert.deepEqual(repoFolder(repos[0], index, config), { folder: "/h/work/web-atlas", cloned: false });
   assert.deepEqual(repoFolder(repos[3], {}, config), { folder: "/h/src/herdr-mods", cloned: false });
 });
 
@@ -132,15 +132,15 @@ test("tilde shortens only folders under home", () => {
 });
 
 test("fuzzyScore: subsequence only, prefix and word starts win", () => {
-  assert.equal(fuzzyScore("xyz", "web-live"), -1);
+  assert.equal(fuzzyScore("xyz", "web-lab"), -1);
   assert.equal(fuzzyScore("", "anything"), 0);
-  assert.ok(fuzzyScore("wl", "web-live") > 0);
-  assert.ok(fuzzyScore("web", "web-live") > fuzzyScore("web", "cobweb-tools"));
+  assert.ok(fuzzyScore("wl", "web-lab") > 0);
+  assert.ok(fuzzyScore("web", "web-lab") > fuzzyScore("web", "cobweb-tools"));
   assert.ok(fuzzyScore("hm", "herdr-mods") > fuzzyScore("hm", "the-machine"));
 });
 
 test("rankRepos: typed query ranks by name, owner as a fallback", () => {
-  assert.deepEqual(rankRepos(repos, "web").map((r) => r.name).slice(0, 2).sort(), ["web-integrations", "web-live"]);
+  assert.deepEqual(rankRepos(repos, "web").map((r) => r.name).slice(0, 2).sort(), ["web-atlas", "web-lab"]);
   assert.equal(rankRepos(repos, "web").at(-1).name, "cobweb-tools");
   assert.deepEqual(rankRepos(repos, "oleg").map((r) => r.owner), ["oleg-koval", "oleg-koval"]);
   assert.deepEqual(rankRepos(repos, "qqq"), []);
@@ -148,12 +148,12 @@ test("rankRepos: typed query ranks by name, owner as a fallback", () => {
 
 test("rankRepos: empty query lists recent picks, then latest pushed", () => {
   const got = rankRepos(repos, "  ", ["acme-co/cobweb-tools"], 3).map((r) => r.name);
-  assert.deepEqual(got, ["cobweb-tools", "herdr-mods", "web-live"]);
+  assert.deepEqual(got, ["cobweb-tools", "herdr-mods", "web-lab"]);
 });
 
 test("rankRepos: a recent pick breaks a close tie", () => {
-  const got = rankRepos(repos, "web", ["acme-co/web-integrations"]).map((r) => r.name);
-  assert.equal(got[0], "web-integrations");
+  const got = rankRepos(repos, "web", ["acme-co/web-atlas"]).map((r) => r.name);
+  assert.equal(got[0], "web-atlas");
 });
 
 test("pushRecent moves to front, dedupes, caps, and leaves the input alone", () => {
@@ -179,7 +179,7 @@ test("agentTiles: installed only, claude/codex/pi first, Terminal last", () => {
 
 test("spaceName: typed, else repo name, else blank", () => {
   assert.equal(spaceName("  mine ", repos[0]), "mine");
-  assert.equal(spaceName("", repos[0]), "web-integrations");
+  assert.equal(spaceName("", repos[0]), "web-atlas");
   assert.equal(spaceName("", null), "");
 });
 

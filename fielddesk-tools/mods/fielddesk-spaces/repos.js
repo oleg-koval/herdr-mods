@@ -100,7 +100,7 @@ export function ownerRepoOf(url) {
 const folderName = (folder) => folder.split("/").pop();
 
 // Which of two checkouts of one repo to open: a folder named like the repo, then a main
-// checkout (.git is a folder) over a worktree, then the shorter name (web-live over web-live-1247).
+// checkout (.git is a folder) over a worktree, then the shorter name (web-lab over web-lab-31).
 function better(a, b, repoName) {
   const named = (c) => (lower(folderName(c.folder)) === repoName ? 0 : 1);
   const kind = (c) => (c.main ? 0 : 1);
@@ -144,7 +144,7 @@ const isBoundary = (text, i) => i === 0 || /[-_./\s]/.test(text[i - 1]);
 /**
  * fzf-style subsequence score of `query` in `text`, higher is better; -1 when the letters are not
  * all there in order. Rewards a prefix, matches at word starts and runs of adjacent letters;
- * penalises gaps and long names so "web" puts web-live above cobweb-site-tools.
+ * penalises gaps and long names so "web" puts web-lab above cobweb-site-tools.
  */
 export function fuzzyScore(query, text) {
   const q = lower(query).replace(/\s+/g, "");
