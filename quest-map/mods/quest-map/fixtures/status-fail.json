@@ -1,0 +1,49 @@
+{
+  "checkedAgoMin": 4,
+  "sources": {
+    "linear": "ok",
+    "github": "fail",
+    "slack": "ok",
+    "email": "ok"
+  },
+  "links": {
+    "AC-1": {
+      "state": "done"
+    },
+    "AC-2": {
+      "state": "in_progress"
+    },
+    "AC-3": {
+      "state": "todo"
+    },
+    "AC-4": {
+      "state": "backlog"
+    },
+    "SR-1": {
+      "state": "in_progress"
+    },
+    "SR-2": {
+      "state": "todo"
+    },
+    "SR-3": {
+      "state": "backlog"
+    },
+    "SR-4": {
+      "state": "backlog"
+    },
+    "https://github.com/acme/storefront/pull/12": {
+      "state": "open",
+      "lastGoodAgoMin": 41
+    },
+    "https://github.com/acme/storefront/pull/42": {
+      "state": "open",
+      "lastGoodAgoMin": 41
+    },
+    "https://example.slack.com/archives/C0SAMPLE/p1700000000000100": {
+      "state": "waiting"
+    },
+    "thread-0001": {
+      "state": "waiting"
+    }
+  }
+}

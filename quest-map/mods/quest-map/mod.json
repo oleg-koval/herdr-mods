@@ -1,0 +1,100 @@
+{
+  "title": "Quest map",
+  "icon": "mdi-map-outline",
+  "place": "none",
+  "overlay": {
+    "kind": "dialog",
+    "width": 0.9,
+    "height": 0.9
+  },
+  "palette": [
+    {
+      "title": "Quest map",
+      "command": "mod.open",
+      "args": {
+        "name": "quest-map"
+      },
+      "words": "quest map goals missions xp journal"
+    },
+    {
+      "title": "Quest map: preview with sample data",
+      "command": "tab.new",
+      "args": {
+        "mod": "quest-map",
+        "props": {
+          "fixture": true
+        },
+        "name": "Quest map sample"
+      },
+      "words": "quest map sample fixture developer"
+    }
+  ],
+  "settings": [
+    {
+      "key": "quest-map.defaultView",
+      "title": "Default view",
+      "about": "What the map shows when it opens.",
+      "type": "choice",
+      "default": "week",
+      "options": [
+        {
+          "value": "week",
+          "label": "This week"
+        },
+        {
+          "value": "day",
+          "label": "Today"
+        }
+      ]
+    },
+    {
+      "key": "quest-map.closeKey",
+      "title": "Key that closes the map",
+      "about": "Esc always closes the map (it closes an open card first). This picks one more key that closes it while the map is open.",
+      "type": "choice",
+      "default": "m",
+      "options": [
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "tab",
+          "label": "Tab"
+        },
+        {
+          "value": "escape-only",
+          "label": "Esc only"
+        }
+      ]
+    },
+    {
+      "key": "quest-map.useFixture",
+      "title": "Developer: use sample data",
+      "about": "Draw the bundled invented sample instead of your quest files. For testing the map only.",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "quest-map.fixtureStatus",
+      "title": "Developer: sample status check",
+      "about": "Which sample result the status check shows while sample data is on: all sources fine, GitHub not answering, or Gmail not connected. For testing the map only.",
+      "type": "choice",
+      "default": "ok",
+      "options": [
+        {
+          "value": "ok",
+          "label": "All sources ok"
+        },
+        {
+          "value": "fail",
+          "label": "GitHub did not answer"
+        },
+        {
+          "value": "off",
+          "label": "Gmail not connected"
+        }
+      ]
+    }
+  ]
+}

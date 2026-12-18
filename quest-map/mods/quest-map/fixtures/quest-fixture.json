@@ -1,0 +1,312 @@
+{
+  "feed": {
+    "date": "2026-12-07",
+    "me": {
+      "github": "sample-dev",
+      "linear": "user-0001",
+      "slack": "U0SAMPLE1",
+      "email": "sample.dev@example.com"
+    },
+    "missions": [
+      {
+        "name": "Set up the storefront theme",
+        "today": true,
+        "rank": 1,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AC-1",
+            "key": "AC-1"
+          }
+        ],
+        "project": {
+          "id": "proj-acme",
+          "name": "Acme storefront launch"
+        },
+        "estimate": 2
+      },
+      {
+        "name": "Build the product grid",
+        "rank": 2,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AC-2",
+            "key": "AC-2"
+          },
+          {
+            "t": "pr",
+            "label": "PR 12",
+            "href": "https://github.com/acme/storefront/pull/12"
+          }
+        ],
+        "project": {
+          "id": "proj-acme",
+          "name": "Acme storefront launch"
+        },
+        "blockedBy": [
+          "AC-1"
+        ],
+        "estimate": 3
+      },
+      {
+        "name": "Wire up the cart drawer",
+        "rank": 3,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AC-3",
+            "key": "AC-3"
+          }
+        ],
+        "project": {
+          "id": "proj-acme",
+          "name": "Acme storefront launch"
+        },
+        "blockedBy": [
+          "AC-1"
+        ],
+        "estimate": 3
+      },
+      {
+        "name": "Run the launch checklist",
+        "rank": 4,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AC-4",
+            "key": "AC-4"
+          },
+          {
+            "t": "notion",
+            "label": "Launch checklist",
+            "page": "page-launch-0001"
+          }
+        ],
+        "project": {
+          "id": "proj-acme",
+          "name": "Acme storefront launch"
+        },
+        "blockedBy": [
+          "AC-2",
+          "AC-3"
+        ],
+        "urgent": true
+      },
+      {
+        "name": "Map the sample catalog fields",
+        "today": true,
+        "rank": 5,
+        "links": [
+          {
+            "t": "linear",
+            "label": "SR-1",
+            "key": "SR-1"
+          }
+        ],
+        "project": {
+          "id": "proj-sample",
+          "name": "Sample integration rollout"
+        },
+        "estimate": 2
+      },
+      {
+        "name": "Write the import job",
+        "rank": 6,
+        "links": [
+          {
+            "t": "linear",
+            "label": "SR-2",
+            "key": "SR-2"
+          }
+        ],
+        "project": {
+          "id": "proj-sample",
+          "name": "Sample integration rollout"
+        },
+        "blockedBy": [
+          "SR-1"
+        ],
+        "estimate": 5
+      },
+      {
+        "name": "Add the retry policy",
+        "rank": 7,
+        "links": [
+          {
+            "t": "linear",
+            "label": "SR-3",
+            "key": "SR-3"
+          }
+        ],
+        "project": {
+          "id": "proj-sample",
+          "name": "Sample integration rollout"
+        },
+        "blockedBy": [
+          "SR-1"
+        ],
+        "estimate": 2
+      },
+      {
+        "name": "Roll out to the pilot shop",
+        "rank": 8,
+        "links": [
+          {
+            "t": "linear",
+            "label": "SR-4",
+            "key": "SR-4"
+          },
+          {
+            "t": "herdr",
+            "label": "pilot pane",
+            "href": "herdr://pane/pilot-0001"
+          }
+        ],
+        "project": {
+          "id": "proj-sample",
+          "name": "Sample integration rollout"
+        },
+        "blockedBy": [
+          "SR-2",
+          "SR-3",
+          "SR-9-missing"
+        ]
+      },
+      {
+        "name": "Review the pricing change",
+        "today": true,
+        "rank": 9,
+        "links": [
+          {
+            "t": "pr",
+            "label": "PR 42",
+            "href": "https://github.com/acme/storefront/pull/42"
+          }
+        ],
+        "project": {
+          "id": "proj-review",
+          "name": "Review queue"
+        },
+        "assignee": "sample-dev",
+        "reviewers": [
+          "sample-reviewer"
+        ],
+        "party": [
+          {
+            "who": "sample-dev",
+            "part": "author",
+            "done": true
+          },
+          {
+            "who": "me",
+            "part": "review",
+            "you": true
+          }
+        ]
+      },
+      {
+        "name": "Answer the rollout question",
+        "rank": 10,
+        "replyOwed": true,
+        "links": [
+          {
+            "t": "slack",
+            "label": "rollout thread",
+            "href": "https://example.slack.com/archives/C0SAMPLE/p1700000000000100"
+          }
+        ],
+        "project": {
+          "id": "proj-review",
+          "name": "Review queue"
+        }
+      },
+      {
+        "name": "Tidy the shared inbox",
+        "side": true,
+        "links": [
+          {
+            "t": "email",
+            "label": "inbox tidy",
+            "thread": "thread-0001"
+          }
+        ],
+        "project": {
+          "id": "proj-review",
+          "name": "Review queue"
+        }
+      },
+      {
+        "name": "Update the team wiki page",
+        "side": true,
+        "links": [
+          {
+            "t": "notion",
+            "label": "Team wiki",
+            "page": "page-wiki-0001"
+          }
+        ],
+        "project": {
+          "id": "proj-review",
+          "name": "Review queue"
+        }
+      },
+      {
+        "name": "Water the office plant",
+        "side": true,
+        "links": [
+          {
+            "t": "task",
+            "label": "plant",
+            "href": "task://plant-0001"
+          }
+        ],
+        "project": {
+          "id": "proj-review",
+          "name": "Review queue"
+        },
+        "blockedBy": [
+          "AC-4"
+        ]
+      }
+    ]
+  },
+  "status": {
+    "checkedAt": "2026-12-07T09:00:00.000Z",
+    "sources": {
+      "linear": "ok",
+      "github": "ok",
+      "slack": "ok",
+      "email": "off"
+    },
+    "links": {
+      "AC-1": {
+        "state": "done"
+      },
+      "https://github.com/acme/storefront/pull/12": {
+        "state": "open"
+      },
+      "https://github.com/acme/storefront/pull/42": {
+        "state": "open"
+      }
+    }
+  },
+  "state": {
+    "pinned": [
+      "proj-acme",
+      "proj-sample",
+      "proj-review"
+    ],
+    "handGoals": [],
+    "marks": {},
+    "moved": {},
+    "carried": {
+      "SR-2": 1
+    },
+    "weekSeen": "2026-W50",
+    "dropped": {},
+    "later": {},
+    "pending": {},
+    "options": {}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "title": "Repository strip",
+  "place": "none",
+  "palette": [
+    { "title": "Jev routing", "command": "fielddesk-repo.jev", "words": "dashboard activity latency requests log search" },
+    { "title": "Consolidate space", "command": "fielddesk-repo.consolidate", "words": "merge tabs session handoff" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Mods and Layouts",
+  "place": "none",
+  "overlay": { "kind": "dialog", "width": 800, "height": 640 },
+  "palette": [
+    { "title": "Mods and Layouts", "command": "mod.open", "args": { "name": "fielddesk-mod-manager" }, "words": "manage installed extensions required checklist updates enable disable" }
+  ]
+}

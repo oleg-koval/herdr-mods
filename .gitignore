@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+
+# Share the project agent settings; the global gitignore hides .claude/ on this machine.
+!/.claude/
+/.claude/*
+!/.claude/settings.json

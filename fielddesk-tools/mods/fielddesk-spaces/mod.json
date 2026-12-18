@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "Spaces",
+  "place": "none",
+  "palette": [{ "title": "Check mod status", "command": "fielddesk-spaces.check-mod-status", "words": "refresh Fielddesk version drift" }]
+}

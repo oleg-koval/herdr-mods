@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/herdr.schema.json",
+  "schemaVersion": 1,
+  "id": "oleg-koval/quest-map",
+  "name": "Quest Map",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oleg-koval/herdr-mods.git",
+    "ref": "refs/heads/main",
+    "path": "quest-map"
+  },
+  "provides": {
+    "mods": [
+      "quest-map"
+    ]
+  }
+}

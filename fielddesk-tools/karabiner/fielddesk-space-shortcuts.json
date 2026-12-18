@@ -1,0 +1,341 @@
+{
+  "title": "Fielddesk space shortcuts",
+  "rules": [
+    {
+      "description": "Hold Caps Lock to show Herdr Spaces shortcuts",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            }
+          ],
+          "to": [
+            {
+              "set_variable": {
+                "name": "fielddesk_space_shortcuts",
+                "value": 1,
+                "key_up_value": 0
+              }
+            },
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-start"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "escape"
+            }
+          ],
+          "to_after_key_up": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-stop"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "1",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-1"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "2",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-2"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "3",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-3"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-4"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "5",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-5"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "6",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-6"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "7",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-7"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "8",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-8"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "9",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-9"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "0",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^dev\\.herdr\\.app$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "fielddesk_space_shortcuts",
+              "value": 1
+            }
+          ],
+          "to": [
+            {
+              "shell_command": "\"$HOME/.local/bin/herdr-app\" do fielddesk-spaces.jump-0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

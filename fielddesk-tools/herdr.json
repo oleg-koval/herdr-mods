@@ -1,0 +1,29 @@
+{
+  "$schema": "../schemas/herdr.schema.json",
+  "schemaVersion": 1,
+  "id": "oleg-koval/fielddesk-tools",
+  "name": "Fielddesk Tools",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oleg-koval/herdr-mods.git",
+    "ref": "refs/heads/main",
+    "path": "fielddesk-tools"
+  },
+  "provides": {
+    "mods": [
+      "fielddesk-attention",
+      "fielddesk-handoff",
+      "fielddesk-machine-status",
+      "fielddesk-mod-manager",
+      "fielddesk-queue",
+      "fielddesk-quota",
+      "fielddesk-repo",
+      "fielddesk-spaces",
+      "fielddesk-tab-menu",
+      "fielddesk-task"
+    ]
+  },
+  "requires": {
+    "executables": ["node"]
+  }
+}

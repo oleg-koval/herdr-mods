@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "me": {
+    "github": "sample-dev",
+    "linear": "user-0001",
+    "slack": "U0SAMPLE1",
+    "email": "sample.dev@example.com"
+  },
+  "missions": [
+    {
+      "name": "Fix the export timeout",
+      "today": true,
+      "rank": 1,
+      "links": [
+        { "t": "linear", "label": "AB-12", "key": "AB-12" },
+        { "t": "pr", "label": "PR 7", "href": "https://github.com/acme/widgets/pull/7" }
+      ],
+      "parent": { "id": "AB-10", "title": "Reliable exports" },
+      "project": { "id": "proj-1", "name": "Export reliability" },
+      "assignee": "sample-dev",
+      "reviewers": ["sample-reviewer"],
+      "estimate": 3,
+      "party": [
+        { "who": "sample-dev", "part": "author", "you": true },
+        { "who": "sample-reviewer", "part": "review", "done": false }
+      ]
+    },
+    {
+      "name": "Add retry to the sync job",
+      "rank": 2,
+      "links": [{ "t": "linear", "label": "AB-13", "key": "AB-13" }],
+      "parent": { "id": "AB-10", "title": "Reliable exports" },
+      "project": { "id": "proj-1", "name": "Export reliability" },
+      "blockedBy": ["AB-12"],
+      "estimate": 2
+    },
+    {
+      "name": "Answer the rollout question",
+      "today": true,
+      "rank": 3,
+      "urgent": true,
+      "replyOwed": true,
+      "links": [
+        { "t": "slack", "label": "rollout thread", "href": "https://example.slack.com/archives/C0SAMPLE/p1700000000000100" }
+      ]
+    },
+    {
+      "name": "Write the release notes",
+      "rank": 4,
+      "links": [{ "t": "notion", "label": "Release notes", "page": "page-0001" }]
+    }
+  ]
+}

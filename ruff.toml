@@ -1,0 +1,6 @@
+# Python lint, bug classes only: syntax errors, undefined or unused names, bad comparisons.
+# Style rules stay off on purpose. The per-file ignores below grandfather what was already on
+# main when lint was added; fix one when you touch that line, never add a new entry to pass CI.
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

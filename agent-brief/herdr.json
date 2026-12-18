@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/herdr.schema.json",
+  "schemaVersion": 1,
+  "id": "oleg-koval/agent-brief",
+  "name": "Agent Brief",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oleg-koval/herdr-mods.git",
+    "ref": "refs/heads/main",
+    "path": "agent-brief"
+  },
+  "provides": {
+    "mods": [
+      "agent-brief"
+    ]
+  }
+}

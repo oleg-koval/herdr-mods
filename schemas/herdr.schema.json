@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Herdr pack manifest v1",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "source", "provides"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/packId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "version": { "$ref": "#/$defs/version" },
+    "source": {
+      "type": "object",
+      "required": ["type", "url", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "git" },
+        "url": { "type": "string", "pattern": "^https://[a-zA-Z0-9.-]+(/[a-zA-Z0-9_.-]+)+(?![\\s\\S])" },
+        "ref": { "type": "string", "pattern": "^refs/(heads|tags)/[a-zA-Z0-9][a-zA-Z0-9_./-]*(?![\\s\\S])" },
+        "path": { "type": "string", "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*(/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)*(?![\\s\\S])" }
+      }
+    },
+    "provides": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["mods"] }, { "required": ["layouts"] }],
+      "properties": {
+        "mods": { "$ref": "#/$defs/assets" },
+        "layouts": { "$ref": "#/$defs/assets" }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "herdr": {
+          "allOf": [{ "$ref": "#/$defs/versionRange" }, { "minProperties": 1 }]
+        },
+        "packs": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/packId" },
+          "additionalProperties": { "$ref": "#/$defs/versionRange" }
+        },
+        "executables": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.+-]*(?![\\s\\S])" }
+        }
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-[a-zA-Z0-9][a-zA-Z0-9_.-]*(?![\\s\\S])": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "packId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])"
+    },
+    "versionRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": { "$ref": "#/$defs/version" },
+        "before": { "$ref": "#/$defs/version" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(?![\\s\\S])" }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+--- a/main.js
++++ b/main.js
+@@ -1,7 +1,15 @@
++// Clone of Herdr's `tabs` (herdr-app do mod.clone): the only change is that a tab's right-click
++// opens fielddesk-tab-menu (adds Fork session, Pin, bulk closes) and pinned tabs sit first with no
++// close button. Re-clone after a Herdr update to pick up its fixes.
+ import { View, div, svg, image } from "gpui-kit";
+ import { h_flex, ScrollHandle } from "gpui-base";
++import { tabLead, tabTitle } from "./tab-title.js";
+ import { spaces, panes, run, openOverlay, theme, window, shared, layout, settings } from "herdr";
+
++// Same key as fielddesk-tab-menu's PINNED_KEY: ids of pinned tabs. The menu moves a tab into the
++// pinned group when it pins it, so the strip only styles them and keeps drags inside their group.
++const PINNED_KEY = "fielddesk.pinned-tabs";
++
+ function find(node, id) {
+   if (node?.id === id) return node;
+   for (const child of node?.children ?? []) {
+@@ -11,22 +19,6 @@
+   return null;
+ }
+
+-// Same as the agents mod: drops a status glyph, keeps a leading bracket or quote.
+-const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}]+/u, "").replace(/^\[ [!.] \] /, "").trim();
+-
+-// A tab Herdr named (unnamed, or after its program) follows its agent's live
+-// title, as the agents list does; a name the person gave stays.
+-function label(tab, lead) {
+-  const prog = lead?.program?.name;
+-  const base = tab.named ? tab.name : prog ?? "Terminal";
+-  if (!lead?.program?.agent) return base;
+-  const live = clean(lead.title);
+-  // clean() would strip a path's leading ~ or /: test the title with only its status glyph gone.
+-  const path = /^[~/]|^[A-Za-z]:\\/.test((lead.title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
+-  const telling = live && live !== lead.terminal && live !== prog && !path && !live.includes("@") && live.toLowerCase() !== lead.program.key;
+-  return (tab.name === prog || !tab.named) && telling ? live : base;
+-}
+-
+ export default class Tabs extends View {
+   init() {
+     this.pressed = null;
+@@ -93,6 +85,9 @@
+     const shown = space?.tabs ?? [];
+     const active = shown.findIndex(tab => tab.active);
+     const selected = shown[active]?.id;
++    const pins = shared(PINNED_KEY);
++    const pinned = new Set(Array.isArray(pins) ? pins : []);
++    const pinnedCount = shown.filter(tab => pinned.has(tab.id)).length;
+     if (selected !== this.selected || active !== this.selectedIndex) {
+       this.selected = selected;
+       this.selectedIndex = active;
+@@ -101,10 +96,12 @@
+     const stop = (_e, cx) => cx.stop_propagation();
+     const button = (id, label, action) => div().id(id).size(26).flex_none().flex().items_center().justify_center().rounded(6).text_color(t.dim).hover(s => s.bg(t.hover).text_color(t.foreground))
+       .on_mouse_down("left", stop).on_click(action).child(label);
++    const allPanes = panes();
+     const item = (c, i) => {
+-      const lead = panes().find(p => p.tab === c.id && p.program?.agent) ?? panes().find(p => p.tab === c.id);
++      const lead = tabLead(allPanes, c.id);
+       const program = lead?.program;
+-      const name = label(c, lead);
++      const name = tabTitle(c, lead);
++      const isPinned = pinned.has(c.id);
+       return h_flex().id(`tab-${c.id}`).h(29).px(10).gap(7).rounded(7).items_center().flex_none().text_size(12.8)
+         // A rename or status dot on this or an earlier tab can push the active one out.
+         .when(i <= active, el => el.on_size_change((_size, cx) => { this.scroll.scroll_to_item(active); cx.notify(); }))
+@@ -113,15 +110,20 @@
+         .on_mouse_down("left", (e, cx) => { cx.stop_propagation(); this.pressed = i; if (e.click_count === 2) run("tab.rename", { id: c.id }); })
+         .on_mouse_up("left", () => {
+           const from = this.pressed; this.pressed = null;
+-          if (from !== null && from !== i) run("tab.move", { id: shown[from].id, index: space.tabs.findIndex(x => x.id === c.id) + 1 });
++          if (from !== null && from !== i) {
++            // A drag stays inside its group: pinned tabs first, the rest after.
++            const to = space.tabs.findIndex(x => x.id === c.id) + 1;
++            run("tab.move", { id: shown[from].id, index: pinned.has(shown[from].id) ? Math.min(to, pinnedCount) : Math.max(to, pinnedCount + 1) });
++          }
+           else run("tab.select", { id: c.id });
+         })
+-        .on_mouse_down("right", (_e, cx) => { cx.stop_propagation(); openOverlay({ mod: "menu", kind: "popup", width: 200, props: { tab: "tab", target: { id: c.id, space: space.id } } }); })
++        .on_mouse_down("right", (_e, cx) => { cx.stop_propagation(); openOverlay({ mod: "fielddesk-tab-menu", kind: "popup", width: 200, props: { tab: "tab", target: { id: c.id, space: space.id } } }); })
+         .when(Boolean(program?.icon), el => el.child(program.tint ? svg(program.icon).size(14).text_color(t.muted) : image(program.icon).size(14)))
+-        .child(div().max_w(170).truncate().child(c.zoomed ? `${name} Z` : name))
++        .child(div().max_w(isPinned ? 110 : 170).truncate().tooltip(name).child(c.zoomed ? `${name} Z` : name))
+         .when(c.status === "working", el => el.child(svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
+         .when(c.status === "blocked" || c.status === "done", el => el.child(div().size(6).rounded(3).bg(t[c.status])))
+-        .when(c.active, el => el.child(div().id(`close-${c.id}`).text_color(t.dim).on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); run("tab.close", { id: c.id }); }).child(svg("mods/pane/close.svg").size(12))));
++        .when(isPinned, el => el.child(svg("mods/workspace-chrome/pin.svg").size(11).flex_none().text_color(t.dim)))
++        .when(c.active && !isPinned, el => el.child(div().id(`close-${c.id}`).text_color(t.dim).on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); run("tab.close", { id: c.id }); }).child(svg("mods/pane/close.svg").size(12))));
+     };
+     const root = layout(), sidebar = find(root, "sidebar"), w = window();
+     // Old saved rails and a dragged-narrow sidebar can be smaller than the window buttons.
+@@ -146,7 +148,9 @@
+       .on_scroll_wheel(e => this.wheel(e))
+       .child(h_flex().id("tab-scroll").flex_1().min_w(0).h_full().items_center().gap(3).overflow_x_scrollbar().track_scroll(this.scroll)
+         .on_size_change((_size, cx) => { if (active >= 0) { this.scroll.scroll_to_item(active); cx.notify(); } })
+-        .children(shown.map(item)))
++        .children(shown.flatMap((c, i) => i === pinnedCount - 1 && pinnedCount < shown.length
++          ? [item(c, i), div().w(1).h(16).mx(3).flex_none().bg(t.border)]
++          : [item(c, i)])))
+       .child(button("tab-new", "+", () => openOverlay({ mod: "new-menu", kind: "popup", width: 250, height: 512 })))
+       .when(enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
+       .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))

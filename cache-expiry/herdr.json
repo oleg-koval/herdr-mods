@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/herdr.schema.json",
+  "schemaVersion": 1,
+  "id": "oleg-koval/cache-expiry",
+  "name": "Cache Expiry",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oleg-koval/herdr-mods.git",
+    "ref": "refs/heads/main",
+    "path": "cache-expiry"
+  },
+  "provides": {
+    "mods": [
+      "cache-expiry"
+    ]
+  }
+}

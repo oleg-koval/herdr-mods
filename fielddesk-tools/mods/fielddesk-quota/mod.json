@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "Weekly quota",
+  "place": "none",
+  "palette": [{"title": "Weekly quota settings", "command": "fielddesk-quota.settings"}]
+}

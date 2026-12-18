@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(node --test*)",
+      "Bash(python3 -B -m unittest discover *)",
+      "Bash(uvx ruff@0.17.6 check*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push *+*)",
+      "Bash(gh pr edit *oracle-change-approved*)",
+      "Bash(gh pr create *oracle-change-approved*)",
+      "Bash(gh issue edit *oracle-change-approved*)",
+      "Bash(gh label edit *oracle-change-approved*)",
+      "Bash(gh label delete *oracle-change-approved*)",
+      "Bash(gh api *oracle-change-approved*)"
+    ]
+  }
+}

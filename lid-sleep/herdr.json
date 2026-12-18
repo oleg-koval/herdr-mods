@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/herdr.schema.json",
+  "schemaVersion": 1,
+  "id": "oleg-koval/lid-sleep",
+  "name": "Lid Sleep",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oleg-koval/herdr-mods.git",
+    "ref": "refs/heads/main",
+    "path": "lid-sleep"
+  },
+  "provides": {
+    "mods": [
+      "lid-sleep",
+      "lid-sleep-menu"
+    ]
+  }
+}

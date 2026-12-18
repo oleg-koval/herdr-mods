@@ -1,0 +1,535 @@
+{
+  "feed": {
+    "date": "2026-12-07",
+    "me": {
+      "github": "sample-dev",
+      "linear": "user-0001",
+      "slack": "U0SAMPLE1",
+      "email": "sample.dev@example.com"
+    },
+    "missions": [
+      {
+        "name": "Pick the oven",
+        "rank": 1,
+        "links": [
+          {
+            "t": "linear",
+            "label": "OB-1",
+            "key": "OB-1"
+          }
+        ],
+        "project": {
+          "id": "proj-orchard",
+          "name": "Orchard bakery launch"
+        },
+        "today": true
+      },
+      {
+        "name": "Order the flour",
+        "rank": 2,
+        "links": [
+          {
+            "t": "linear",
+            "label": "OB-2",
+            "key": "OB-2"
+          }
+        ],
+        "project": {
+          "id": "proj-orchard",
+          "name": "Orchard bakery launch"
+        },
+        "blockedBy": [
+          "OB-1"
+        ]
+      },
+      {
+        "name": "Train the first hire",
+        "rank": 3,
+        "links": [
+          {
+            "t": "linear",
+            "label": "OB-3",
+            "key": "OB-3"
+          }
+        ],
+        "project": {
+          "id": "proj-orchard",
+          "name": "Orchard bakery launch"
+        },
+        "blockedBy": [
+          "OB-2"
+        ]
+      },
+      {
+        "name": "Open the doors",
+        "rank": 4,
+        "links": [
+          {
+            "t": "linear",
+            "label": "OB-4",
+            "key": "OB-4"
+          }
+        ],
+        "project": {
+          "id": "proj-orchard",
+          "name": "Orchard bakery launch"
+        },
+        "blockedBy": [
+          "OB-3"
+        ]
+      },
+      {
+        "name": "Sketch the lantern frame",
+        "rank": 5,
+        "links": [
+          {
+            "t": "linear",
+            "label": "LF-1",
+            "key": "LF-1"
+          }
+        ],
+        "project": {
+          "id": "proj-lantern",
+          "name": "Lantern festival kit"
+        }
+      },
+      {
+        "name": "Test the paper stock",
+        "rank": 6,
+        "links": [
+          {
+            "t": "linear",
+            "label": "LF-2",
+            "key": "LF-2"
+          }
+        ],
+        "project": {
+          "id": "proj-lantern",
+          "name": "Lantern festival kit"
+        },
+        "blockedBy": [
+          "LF-1"
+        ]
+      },
+      {
+        "name": "Pack the sample box",
+        "rank": 7,
+        "links": [
+          {
+            "t": "linear",
+            "label": "LF-3",
+            "key": "LF-3"
+          }
+        ],
+        "project": {
+          "id": "proj-lantern",
+          "name": "Lantern festival kit"
+        },
+        "blockedBy": [
+          "LF-2"
+        ]
+      },
+      {
+        "name": "Collect the old timetable",
+        "rank": 8,
+        "links": [
+          {
+            "t": "linear",
+            "label": "HF-1",
+            "key": "HF-1"
+          }
+        ],
+        "project": {
+          "id": "proj-harbor",
+          "name": "Harbor ferry timetable"
+        },
+        "today": true
+      },
+      {
+        "name": "Draft the new routes",
+        "rank": 9,
+        "links": [
+          {
+            "t": "linear",
+            "label": "HF-2",
+            "key": "HF-2"
+          }
+        ],
+        "project": {
+          "id": "proj-harbor",
+          "name": "Harbor ferry timetable"
+        },
+        "blockedBy": [
+          "HF-1"
+        ]
+      },
+      {
+        "name": "Check the tide windows",
+        "rank": 10,
+        "links": [
+          {
+            "t": "linear",
+            "label": "HF-3",
+            "key": "HF-3"
+          }
+        ],
+        "project": {
+          "id": "proj-harbor",
+          "name": "Harbor ferry timetable"
+        },
+        "blockedBy": [
+          "HF-2"
+        ]
+      },
+      {
+        "name": "Print the signs",
+        "rank": 11,
+        "links": [
+          {
+            "t": "linear",
+            "label": "HF-4",
+            "key": "HF-4"
+          }
+        ],
+        "project": {
+          "id": "proj-harbor",
+          "name": "Harbor ferry timetable"
+        },
+        "blockedBy": [
+          "HF-3"
+        ]
+      },
+      {
+        "name": "Post the notice",
+        "rank": 12,
+        "links": [
+          {
+            "t": "linear",
+            "label": "HF-5",
+            "key": "HF-5"
+          }
+        ],
+        "project": {
+          "id": "proj-harbor",
+          "name": "Harbor ferry timetable"
+        },
+        "blockedBy": [
+          "HF-4"
+        ]
+      },
+      {
+        "name": "List the seed varieties",
+        "rank": 13,
+        "links": [
+          {
+            "t": "linear",
+            "label": "MS-1",
+            "key": "MS-1"
+          }
+        ],
+        "project": {
+          "id": "proj-meadow",
+          "name": "Meadow seed swap"
+        }
+      },
+      {
+        "name": "Book the community hall",
+        "rank": 14,
+        "links": [
+          {
+            "t": "linear",
+            "label": "MS-2",
+            "key": "MS-2"
+          }
+        ],
+        "project": {
+          "id": "proj-meadow",
+          "name": "Meadow seed swap"
+        }
+      },
+      {
+        "name": "Send the invitations",
+        "rank": 15,
+        "links": [
+          {
+            "t": "linear",
+            "label": "MS-3",
+            "key": "MS-3"
+          }
+        ],
+        "project": {
+          "id": "proj-meadow",
+          "name": "Meadow seed swap"
+        }
+      },
+      {
+        "name": "Inspect the gear train",
+        "rank": 16,
+        "links": [
+          {
+            "t": "linear",
+            "label": "CT-1",
+            "key": "CT-1"
+          }
+        ],
+        "project": {
+          "id": "proj-clock",
+          "name": "Clock tower repair"
+        },
+        "today": true
+      },
+      {
+        "name": "Quote the brass parts",
+        "rank": 17,
+        "links": [
+          {
+            "t": "linear",
+            "label": "CT-2",
+            "key": "CT-2"
+          }
+        ],
+        "project": {
+          "id": "proj-clock",
+          "name": "Clock tower repair"
+        },
+        "blockedBy": [
+          "CT-1"
+        ]
+      },
+      {
+        "name": "Schedule the crane",
+        "rank": 18,
+        "links": [
+          {
+            "t": "linear",
+            "label": "CT-3",
+            "key": "CT-3"
+          }
+        ],
+        "project": {
+          "id": "proj-clock",
+          "name": "Clock tower repair"
+        },
+        "blockedBy": [
+          "CT-2"
+        ]
+      },
+      {
+        "name": "Reset the chime",
+        "rank": 19,
+        "links": [
+          {
+            "t": "linear",
+            "label": "CT-4",
+            "key": "CT-4"
+          }
+        ],
+        "project": {
+          "id": "proj-clock",
+          "name": "Clock tower repair"
+        },
+        "blockedBy": [
+          "CT-3"
+        ]
+      },
+      {
+        "name": "Trace the coastline",
+        "rank": 20,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AP-1",
+            "key": "AP-1"
+          }
+        ],
+        "project": {
+          "id": "proj-atlas",
+          "name": "Atlas page redraw"
+        },
+        "today": true
+      },
+      {
+        "name": "Ink the border",
+        "rank": 21,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AP-2",
+            "key": "AP-2"
+          }
+        ],
+        "project": {
+          "id": "proj-atlas",
+          "name": "Atlas page redraw"
+        },
+        "blockedBy": [
+          "AP-1"
+        ]
+      },
+      {
+        "name": "Colour the legend",
+        "rank": 22,
+        "links": [
+          {
+            "t": "linear",
+            "label": "AP-3",
+            "key": "AP-3"
+          }
+        ],
+        "project": {
+          "id": "proj-atlas",
+          "name": "Atlas page redraw"
+        },
+        "blockedBy": [
+          "AP-2"
+        ]
+      },
+      {
+        "name": "Pick the dates",
+        "rank": 23,
+        "links": [
+          {
+            "t": "linear",
+            "label": "KW-1",
+            "key": "KW-1"
+          }
+        ],
+        "project": {
+          "id": "proj-kiln",
+          "name": "Kiln workshop series"
+        },
+        "today": true
+      },
+      {
+        "name": "Buy the glazes",
+        "rank": 24,
+        "links": [
+          {
+            "t": "linear",
+            "label": "KW-2",
+            "key": "KW-2"
+          }
+        ],
+        "project": {
+          "id": "proj-kiln",
+          "name": "Kiln workshop series"
+        },
+        "blockedBy": [
+          "KW-1"
+        ]
+      },
+      {
+        "name": "Fire the test tiles",
+        "rank": 25,
+        "links": [
+          {
+            "t": "linear",
+            "label": "KW-3",
+            "key": "KW-3"
+          }
+        ],
+        "project": {
+          "id": "proj-kiln",
+          "name": "Kiln workshop series"
+        },
+        "blockedBy": [
+          "KW-2"
+        ]
+      },
+      {
+        "name": "Photograph the results",
+        "rank": 26,
+        "links": [
+          {
+            "t": "linear",
+            "label": "KW-4",
+            "key": "KW-4"
+          }
+        ],
+        "project": {
+          "id": "proj-kiln",
+          "name": "Kiln workshop series"
+        },
+        "blockedBy": [
+          "KW-3"
+        ]
+      },
+      {
+        "name": "Walk the bank",
+        "rank": 27,
+        "links": [
+          {
+            "t": "linear",
+            "label": "RC-1",
+            "key": "RC-1"
+          }
+        ],
+        "project": {
+          "id": "proj-river",
+          "name": "River cleanup day"
+        }
+      },
+      {
+        "name": "Borrow the waders",
+        "rank": 28,
+        "links": [
+          {
+            "t": "linear",
+            "label": "RC-2",
+            "key": "RC-2"
+          }
+        ],
+        "project": {
+          "id": "proj-river",
+          "name": "River cleanup day"
+        }
+      },
+      {
+        "name": "Recruit the volunteers",
+        "rank": 29,
+        "links": [
+          {
+            "t": "linear",
+            "label": "RC-3",
+            "key": "RC-3"
+          }
+        ],
+        "project": {
+          "id": "proj-river",
+          "name": "River cleanup day"
+        }
+      }
+    ]
+  },
+  "status": {
+    "checkedAt": "2026-12-07T09:00:00.000Z",
+    "sources": {
+      "linear": "ok",
+      "github": "ok",
+      "slack": "ok",
+      "email": "off"
+    },
+    "links": {}
+  },
+  "state": {
+    "pinned": [
+      "proj-orchard",
+      "proj-lantern",
+      "proj-harbor",
+      "proj-meadow",
+      "proj-clock",
+      "proj-atlas",
+      "proj-kiln",
+      "proj-river"
+    ],
+    "handGoals": [],
+    "marks": {},
+    "moved": {},
+    "carried": {},
+    "weekSeen": "2026-W50",
+    "dropped": {},
+    "later": {},
+    "pending": {},
+    "options": {}
+  }
+}

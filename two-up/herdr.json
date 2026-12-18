@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/herdr.schema.json",
+  "schemaVersion": 1,
+  "id": "oleg-koval/two-up",
+  "name": "Two-up",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oleg-koval/herdr-mods.git",
+    "ref": "refs/heads/main",
+    "path": "two-up"
+  },
+  "provides": {
+    "mods": [
+      "two-up"
+    ]
+  }
+}

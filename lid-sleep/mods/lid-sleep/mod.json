@@ -1,0 +1,14 @@
+{
+  "version": "1.1.0",
+  "title": "Lid sleep",
+  "place": "none",
+  "palette": [
+    { "title": "Toggle this Mac's lid sleep", "command": "lid-sleep.toggle" },
+    { "title": "Keep this Mac awake for 1 hour", "command": "lid-sleep.awake-1h", "words": "lid sleep timer" },
+    { "title": "Keep this Mac awake for 2 hours", "command": "lid-sleep.awake-2h", "words": "lid sleep timer" },
+    { "title": "Keep this Mac awake for 3 hours", "command": "lid-sleep.awake-3h", "words": "lid sleep timer" },
+    { "title": "Keep this Mac awake for 5 hours", "command": "lid-sleep.awake-5h", "words": "lid sleep timer" },
+    { "title": "Keep this Mac awake for 8 hours", "command": "lid-sleep.awake-8h", "words": "lid sleep timer" },
+    { "title": "Keep this Mac awake for 13 hours", "command": "lid-sleep.awake-13h", "words": "lid sleep timer" }
+  ]
+}

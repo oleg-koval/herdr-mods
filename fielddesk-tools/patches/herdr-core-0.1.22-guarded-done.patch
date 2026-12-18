@@ -1,0 +1,52 @@
+diff --git a/crates/herdr-core/src/api/types.rs b/crates/herdr-core/src/api/types.rs
+index ce42234..c7b8f25 100644
+--- a/crates/herdr-core/src/api/types.rs
++++ b/crates/herdr-core/src/api/types.rs
+@@ -70,2 +70,3 @@ pub enum IdleOrWorking {
+     Working,
++    Done,
+ }
+diff --git a/crates/herdr-core/tests/m4.rs b/crates/herdr-core/tests/m4.rs
+index 802ec46..e7208be 100644
+--- a/crates/herdr-core/tests/m4.rs
++++ b/crates/herdr-core/tests/m4.rs
+@@ -155,2 +155,20 @@ fn send_refuses_a_blocked_program_and_checks_status_atomically() {
+
++#[test]
++fn guarded_send_accepts_done_and_rejects_working() {
++    let s = session();
++    let done = run(&s, "stty -echo; r state=done; read -r l; echo got:$l; r state=working; sleep 100");
++    wait_until("done", || status(&s, &done) == "done");
++    let working = run(&s, "stty -echo; r state=working; read -r l; echo got:$l; sleep 100");
++    wait_until("working", || status(&s, &working) == "working");
++
++    let (code, err) = s.err(&["send", "--if", "done", &working, "must-not-type"]);
++    assert_eq!((code, err["error"]["kind"].as_str()), (10, Some("status_mismatch")));
++    assert!(!text(&s, &working).contains("must-not-type"));
++
++    let sent = s.json(&["send", "--if", "done", &done, "handoff"]);
++    assert_eq!(sent["status"], "done");
++    assert_eq!(sent["started"], true);
++    shows(&s, &done, "got:handoff");
++}
++
+ #[test]
+diff --git a/docs/commands.md b/docs/commands.md
+index 71c3770..a117ac3 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -534,3 +534,3 @@ Options:
+       --json               JSON output even in a terminal
+-      --if <STATUS>        Only type if the status is exactly this [possible values: idle, working]
++      --if <STATUS>        Only type if the status is exactly this [possible values: idle, working, done]
+       --wait               Then wait for the turn this send started
+diff --git a/schema/hc.openrpc.json b/schema/hc.openrpc.json
+index a670005..c06ee8b 100644
+--- a/schema/hc.openrpc.json
++++ b/schema/hc.openrpc.json
+@@ -404,3 +404,4 @@
+           "idle",
+-          "working"
++          "working",
++          "done"
+         ],
