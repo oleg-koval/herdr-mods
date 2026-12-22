@@ -239,6 +239,10 @@ export function spaceArgs({ name, folder, agent, task, model, startInPlan, codex
   // The dialog resolves folders here, even when a remote space is selected.
   const args = { machine: "", ...(name ? { name } : {}), ...(folder ? { folder } : {}) };
   if (!agent?.run) return args;
+  // Only adapt this exact launcher. Custom wrappers own their argument conventions.
+  if (agent.key === "goose" && agent.run.length === 2 && agent.run[0] === "goose-owner" && agent.run[1] === "session") {
+    return { ...args, argv: task ? ["goose-owner", "run", "--interactive", `--text=${task}`] : agent.run };
+  }
   const providerArgs = model?.provider ? ["chat", "--provider", model.provider] : [];
   const argv = model ? [...agent.run, ...providerArgs, "--model", model.id] : agent.run;
   if (startInPlan && agent.key === "codex") {

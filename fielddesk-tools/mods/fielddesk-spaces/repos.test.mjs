@@ -245,3 +245,20 @@ test("spaceArgs passes the Plan starter through OpenCode and Copilot's interacti
       { machine: "", argv: [key], task });
   }
 });
+
+test("Goose Owner keeps picker order and starts an interactive session", () => {
+  const agent = { key: "goose", installed: true, run: ["goose-owner", "session"] };
+  const other = { key: "opencode", installed: true };
+  assert.deepEqual(agentTiles([other, agent]), [other, agent, TERMINAL]);
+  assert.deepEqual(agentTiles([{ ...agent, installed: false }]), [TERMINAL]);
+  const args = { agent, folder: "/demo/code base", name: "Demo", startInPlan: true };
+  const base = { machine: "", folder: args.folder, name: args.name };
+  assert.deepEqual(spaceArgs(args), { ...base, argv: agent.run });
+  const task = composeTask("--flag 'hello' $(date)", [{ path: "/demo/file name" }]);
+  assert.deepEqual(spaceArgs({ ...args, task }), {
+    ...base, argv: ["goose-owner", "run", "--interactive", `--text=${task}`],
+  });
+  assert.deepEqual(agent.run, ["goose-owner", "session"]);
+  const custom = { ...agent, run: ["my-wrapper", "--custom"] };
+  assert.deepEqual(spaceArgs({ ...args, agent: custom, task }), { ...base, argv: custom.run, task });
+});
