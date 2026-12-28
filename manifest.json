@@ -1,0 +1,42 @@
+{
+  "before": "4dcdb80080312f51c930d626512788c36bf54603",
+  "after": "2d3bc86ca17232f2e829a6c178f3b316970b5bad",
+  "parts": [
+    {
+      "name": "Weekly meters - current last known and unavailable",
+      "desktop_before": "bars-before.png",
+      "desktop_after": "bars-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Codex weekly estimate",
+      "desktop_before": "codex-before.png",
+      "desktop_after": "codex-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Claude weekly and five-hour windows",
+      "desktop_before": "claude-before.png",
+      "desktop_after": "claude-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Last known Codex reading",
+      "desktop_before": "stale-before.png",
+      "desktop_after": "stale-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Claude sample unavailable",
+      "desktop_before": "missing-before.png",
+      "desktop_after": "missing-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Click Codex to refresh",
+      "desktop_before": "click-before.png",
+      "desktop_after": "click-after.png",
+      "mobile_applicable": false
+    }
+  ]
+}
