@@ -2,6 +2,17 @@
 
 A review board with a queue, repository filters, retry actions and an optional macOS Dock badge. It requires a separate, compatible `pr-autoreview` engine with `panel --json` support. This pack includes only the Herdr interface.
 
+![PR Review showing all five pull requests with their status and available actions](preview.png)
+
+<details>
+<summary>What the PR Review Guard shortcut opens</summary>
+
+`pr-review-guard` runs in the background. Its shortcut selects the existing PR review tab or opens a new one on **Needs you**. The optional Dock badge uses the same count.
+
+![Needs you view opened by the guard, with three pull requests requiring attention](screenshots/pr-review-guard.png)
+
+</details>
+
 Copy both folders under [mods](mods/) into Herdr's `mods/` directory. Open a tab using `mod: "pr-review"` and `props: { "role": "board" }`, or open `pr-review-guard` and bind a key to `pr-review-guard.open`. Set the board's `bin` prop to use a custom executable path.
 
 **Repos** lists the repos the engine knows. Type an `owner/repo` (or paste its GitHub link) in the filter and an "Add" row appears on top; Enter adds it, and the engine then reviews every open PR in that repo, even ones nobody asked you to review. A repo added this way shows "added by you" and a Remove button; Ignore pauses it without forgetting it. It needs the engine commands `repos add` and `repos remove`; an older engine answers with its usage line.

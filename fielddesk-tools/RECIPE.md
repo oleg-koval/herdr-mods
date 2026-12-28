@@ -2,7 +2,29 @@
 
 Follow agents from a queue, inspect their session tree and copy a handoff without leaving the terminal. The toolbar shows the repository, offers quick actions and opens local Jev routing activity from its status dot.
 
-![Native toolbar detail with a connected Jev indicator](preview.png)
+## Screenshots
+
+**Project toolbar** (`fielddesk-repo`)
+
+![Atlas project toolbar with a branch, quick actions and a green Jev indicator](preview.png)
+
+| Machine status (`fielddesk-machine-status`) | Weekly quota (`fielddesk-quota`) |
+| --- | --- |
+| ![CPU use, memory pressure, disk use and local time](screenshots/fielddesk-machine-status.png) | ![Codex and Claude with 64% and 32% of weekly quota remaining](screenshots/fielddesk-quota.png) |
+
+| Spaces (`fielddesk-spaces`) | Agent queue (`fielddesk-queue`) |
+| --- | --- |
+| ![Atlas expanded to show tabs and their agents](screenshots/fielddesk-spaces.png) | ![Queue grouped by agents needing input, running, idle and done](screenshots/fielddesk-queue.png) |
+| **Session tree** (`fielddesk-attention`) | **Handoff** (`fielddesk-handoff`) |
+| ![Search filters session with live and idle workers](screenshots/fielddesk-attention.png) | ![Session context and Copy resume note button](screenshots/fielddesk-handoff.png) |
+| **New task** (`fielddesk-task`) | **Tab menu** (`fielddesk-tab-menu`) |
+| ![New task dialog with a name for the worktree and tab](screenshots/fielddesk-task.png) | ![Tab actions including fork session, copy session ID, pin and close](screenshots/fielddesk-tab-menu.png) |
+
+**Mods and Layouts** (`fielddesk-mod-manager`)
+
+![Installed mods with their sources, sync status, checklist and controls](screenshots/fielddesk-mod-manager.png)
+
+## Setup
 
 Copy each folder under [mods](mods/) into your Herdr app's `mods/` directory. For the complete arrangement, use [Fielddesk](https://github.com/oleg-koval/herdr-layouts/tree/main/fielddesk).
 

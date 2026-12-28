@@ -7,6 +7,10 @@ Hover for the explanation; screen readers retain the explicit On/Off label.
 This affects battery and charger and persists after Herdr exits. External displays
 and other apps can still prevent sleep when this setting allows it.
 
+| Toolbar (`lid-sleep`) | Right-click menu (`lid-sleep-menu`) |
+| --- | --- |
+| ![Awake laptop icon with a rounded two-hour timer badge](preview.png) | ![Awake for another hour and 42 minutes, with duration choices and Allow sleep now](screenshots/lid-sleep-menu.png) |
+
 Install the `lid-sleep` pack (it includes the `lid-sleep-menu` popup) and add this block beside the project toolbar:
 
 ```json

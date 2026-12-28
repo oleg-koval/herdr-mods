@@ -4,8 +4,7 @@ A Herdr Desktop mod that turns the day's work into a quest map: goals with missi
 unlocked next, and simple XP for finishing things. It reads a daily feed file, checks link status
 (for example whether a pull request has merged), and keeps its own marks in a small state file.
 
-Status: under construction. Only the pure logic modules (mission ids, feed shape checks and more to
-follow) exist so far; there is no view yet and no screenshots.
+![Weekly Quest Map with three goals, their progress and the next step from the bundled sample](preview.png)
 
 Tests: `npm test` from the repo root.
 
