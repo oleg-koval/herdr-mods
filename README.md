@@ -4,7 +4,9 @@ Native add-ons for [Herdr Desktop](https://github.com/herdrdev/herdr-app). Add a
 
 [![CI](https://github.com/oleg-koval/herdr-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/oleg-koval/herdr-mods/actions/workflows/ci.yml)
 
-![Fielddesk toolbar showing a green Jev status dot and three compact controls](fielddesk-tools/preview.png)
+![Fielddesk toolbar with the active project, branch, quick actions and green Jev indicator](fielddesk-tools/preview.png)
+
+Open a pack below to see screenshots of each mod with sample data. [Browse all ten Fielddesk mods](fielddesk-tools/RECIPE.md#screenshots).
 
 | Pack | What it adds |
 | --- | --- |
