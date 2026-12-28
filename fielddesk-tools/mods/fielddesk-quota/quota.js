@@ -79,3 +79,28 @@ export function reading(provider, snapshot, now) {
     stale: now - observed > (provider === "codex" ? 3 : 15) * 60_000,
   };
 }
+
+export function duration(ms) {
+  const minutes = Math.floor(ms / 60_000);
+  if (minutes < 1) return "<1m";
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  return hours < 24 ? `${hours}h ${minutes % 60}m` : `${Math.floor(hours / 24)}d ${hours % 24}h`;
+}
+
+export function pace(quota, now) {
+  const week = 7 * 24 * 3_600_000;
+  const elapsed = week - (quota.reset - now + quota.age);
+  if (quota.stale || quota.remaining === 0 || elapsed < 6 * 3_600_000) return null;
+  const projected = (100 - quota.remaining) * week / elapsed;
+  if (projected > 100) return "At this pace, quota runs out before reset";
+  return `At this pace, ~${Math.round(100 - projected)}% left at reset`;
+}
+
+export function codexDue(now, due, lastVisible) {
+  return now >= due || !lastVisible || now < lastVisible || now - lastVisible > 12_000;
+}
+
+export function nextCodexRead(now, success, previousFailure) {
+  return now + (!success && !previousFailure ? 15_000 : 60_000);
+}

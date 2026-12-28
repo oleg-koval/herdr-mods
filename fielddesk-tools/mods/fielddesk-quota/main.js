@@ -1,13 +1,12 @@
 import { Background, PathBuilder, View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import {
-  appHome, checking, closeOverlay, exec, home, nextCommand, openOverlay, props,
+  appHome, checking, closeOverlay, exec, home, nextCommand, notify, openOverlay, props,
   readTextFile, setShared, shared, theme, window as appWindow,
 } from "herdr";
-import { BAR_COLORS, BAR_SIZES, barColors, gradientSlice, preferences, PROVIDERS, reading, THEMES } from "./quota.js";
+import { BAR_COLORS, BAR_SIZES, barColors, codexDue, duration, gradientSlice, nextCodexRead, pace, preferences, PROVIDERS, reading, THEMES } from "./quota.js";
 
 const SETTINGS = "fielddesk-quota.preferences";
-const REFRESH_MS = 60_000;
 const CLAUDE_SAMPLE = ".local/state/surplus/claude-usage.json";
 
 function parse(text) {
@@ -59,6 +58,8 @@ export default class FielddeskQuota extends View {
   init(_props, cx) {
     this.samples = {};
     this.due = 0;
+    this.loading = {};
+    this.failed = {};
     if (props()?.settings) {
       this.highlight = -1;
       this.focus = cx.focus_handle();
@@ -72,38 +73,50 @@ export default class FielddeskQuota extends View {
       }
     });
     cx.spawn(async (cx) => {
+      let lastVisible = 0;
       for (;;) {
         if (appWindow()?.visible) {
-          await this.refresh(cx);
+          const now = Date.now();
+          const config = preferences(shared(SETTINGS));
+          if (config.codex && codexDue(now, this.due, lastVisible)) this.refresh(cx, "codex");
+          lastVisible = config.codex ? now : 0;
+          if (config.claude) this.refresh(cx, "claude");
           cx.notify();
+        } else {
+          lastVisible = 0;
         }
         await cx.sleep(5000);
       }
     });
   }
 
-  async refresh(cx) {
-    const config = preferences(shared(SETTINGS));
-    if (config.codex && Date.now() >= this.due) {
-      this.due = Date.now() + REFRESH_MS;
-      cx.spawn(async (cx) => {
-        try {
-          const result = await exec("python3", ["-B", `${appHome()}/mods/fielddesk-quota/codex_quota.py`], { timeout: 12_000 });
-          const sample = parse(result.stdout);
-          if (sample) this.samples.codex = sample;
-        } catch { /* Keep the last sample until it expires, marked stale by its timestamp. */ }
-        cx.notify();
-      });
-    } else if (!config.codex) {
-      this.due = 0;
-    }
-    if (config.claude) {
+  refresh(cx, provider, manual = false) {
+    if (this.loading[provider]) return;
+    this.loading[provider] = true;
+    const codex = provider === "codex";
+    cx.spawn(async (cx) => {
+      let sample;
       try {
-        this.samples.claude = parse(await readTextFile(`${home()}/${CLAUDE_SAMPLE}`));
-      } catch {
-        this.samples.claude = null;
+        if (codex) {
+          const result = await exec("python3", ["-B", `${appHome()}/mods/fielddesk-quota/codex_quota.py`], { timeout: 12_000 });
+          if (result.code === 0) sample = parse(result.stdout);
+        } else {
+          sample = parse(await readTextFile(`${home()}/${CLAUDE_SAMPLE}`));
+        }
+      } catch { /* Keep the last reading with its original timestamp. */ }
+      const now = Date.now();
+      const quota = reading(provider, sample, now);
+      if (quota) this.samples[provider] = sample;
+      if (codex) this.due = nextCodexRead(now, Boolean(quota), this.failed.codex);
+      this.failed[provider] = !quota;
+      this.loading[provider] = false;
+      cx.notify();
+      if (manual) {
+        const name = codex ? "Codex" : "Claude";
+        const detail = codex ? "Quota refreshed" : `Surplus sample from ${duration(quota?.age ?? 0)} ago`;
+        notify({ title: `${name} · ${quota ? detail : "Refresh failed"}`, timeout: 2500 });
       }
-    }
+    });
   }
 
   openSettings() {
@@ -111,25 +124,43 @@ export default class FielddeskQuota extends View {
   }
 
   meter(t, provider, name, style, width, choice, showSession) {
-    const quota = reading(provider, this.samples[provider], Date.now());
+    const now = Date.now();
+    const sample = this.samples[provider];
+    const quota = reading(provider, sample, now);
+    const failed = this.failed[provider];
+    const stale = quota && (quota.stale || failed);
     const remaining = quota?.remaining ?? 0;
     const percent = remaining > 0 && remaining < 1 ? "<1%" : `${Math.floor(remaining)}%`;
     const summary = quota ? `${name} weekly quota · ${percent} left` : `${name} weekly quota unavailable`;
-    const updated = quota?.age < 60_000 ? "just now" : `${Math.floor(quota?.age / 60_000)}m ago`;
+    const lines = [summary];
     const session = showSession ? quota?.session : null;
-    const sessionPercent = session && (session.remaining > 0 && session.remaining < 1 ? "<1%" : `${Math.floor(session.remaining)}%`);
-    const sessionLine = session ? `\n5h window · ${sessionPercent} left, resets ${new Date(session.reset).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "";
-    const tooltip = quota
-      ? `${summary}${sessionLine}\nResets ${new Date(quota.reset).toLocaleString()}\n${quota.stale ? "Last known" : "Updated"} ${updated}`
-      : provider === "claude" ? `${summary}\nWaiting for Claude Code’s Surplus status line` : summary;
+    if (quota) {
+      if (session) {
+        const left = session.remaining > 0 && session.remaining < 1 ? "<1" : Math.floor(session.remaining);
+        lines.push(`5h window · ${left}% left · resets in ${duration(session.reset - now)}`);
+      }
+      lines.push(`Resets in ${duration(quota.reset - now)} · ${new Date(quota.reset).toLocaleString()}`);
+      const forecast = !stale && pace(quota, now);
+      if (forecast) lines.push(forecast);
+      const id = sample.identityHash;
+      if (typeof id === "string" && /^[a-f0-9]{8,64}$/i.test(id)) lines.push(`Account · #${id.slice(0, 8)}`);
+      lines.push(`${stale ? "Last known" : "Updated"} ${duration(quota.age)} ago`);
+    }
+    if (failed) lines.push("Refresh failed · retrying automatically");
+    if (!quota && provider === "claude") lines.push("Waiting for Claude Code’s Surplus status line");
+    lines.push(provider === "codex" ? "Click to refresh Codex" : "Click to reread Surplus · updated by Claude Code");
+    const tooltip = lines.join("\n");
     const icon = provider === "codex" ? image("icons/codex.svg") : svg("icons/claude.svg").text_color(t.muted);
-    return h_flex().id(provider).flex_none().gap(5).items_center().tooltip(tooltip).accessibility_label(summary)
-      .child(icon.size(13).flex_none())
+    const status = !quota ? t.dim : stale ? "#e6a94f" : "#49c49a";
+    return h_flex().id(provider).role("button").flex_none().gap(5).items_center().tooltip(tooltip)
+      .accessibility_label(tooltip).cursor_pointer().on_click((_event, cx) => this.refresh(cx, provider, true))
+      .child(div().relative().size(13).flex_none().child(icon.size(13))
+        .child(div().absolute().right(-2).bottom(-2).size(6).rounded_full().border(1).border_color(t.chrome).bg(status)))
       .child(v_flex().flex_none().gap(2)
-        .child(bar(t, style, width, remaining, barColors(t, choice, remaining, quota?.stale)))
+        .child(bar(t, style, width, remaining, barColors(t, choice, remaining, stale)))
         .when(Boolean(session), (el) => el.child(
-          bar(t, "classic", width, session.remaining, barColors(t, choice, session.remaining, quota.stale), 2))))
-      .child(div().w(29).text_right().text_color(quota && !quota.stale ? t.foreground : t.dim).child(quota ? percent : "—"));
+          bar(t, "classic", width, session.remaining, barColors(t, choice, session.remaining, stale), 2))))
+      .child(div().w(29).text_right().text_color(quota && !stale ? t.foreground : t.dim).child(quota ? percent : "—"));
   }
 
   settings(t, config, width) {
