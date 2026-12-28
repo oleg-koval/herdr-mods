@@ -1,5 +1,6 @@
 """Read the main Codex weekly quota through the signed-in local App Server."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -49,6 +50,9 @@ def query(executable):
         send("initialize", 0, {"clientInfo": {"name": "herdr_fielddesk_quota", "version": "1.0"}})
         deadline = time.monotonic() + 8
         pending = b""
+        sample = None
+        account_received = False
+        identity = None
         with selectors.DefaultSelector() as selector:
             selector.register(process.stdout, selectors.EVENT_READ)
             while time.monotonic() < deadline and selector.select(max(0, deadline - time.monotonic())):
@@ -62,10 +66,23 @@ def query(executable):
                     message = json.loads(line)
                     if message.get("id") == 0 and "result" in message:
                         send("initialized")
+                        send("account/read", 2, {"refreshToken": False})
                         send("account/rateLimits/read", 1, {"excludeResetCreditDetails": True})
                     elif message.get("id") == 1:
-                        return weekly(message.get("result") or {}, datetime.now(timezone.utc))
-        return None
+                        sample = weekly(message.get("result") or {}, datetime.now(timezone.utc))
+                        if not sample:
+                            return None
+                    elif message.get("id") == 2:
+                        account_received = True
+                        account = (message.get("result") or {}).get("account")
+                        email = account.get("email") if isinstance(account, dict) else None
+                        if isinstance(email, str) and email.strip():
+                            identity = hashlib.sha256(email.strip().lower().encode()).hexdigest()[:8]
+                    if sample and account_received:
+                        if identity:
+                            sample["identityHash"] = identity
+                        return sample
+        return sample
     finally:
         if process.poll() is None:
             process.kill()
