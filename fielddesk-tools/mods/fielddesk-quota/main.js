@@ -151,7 +151,7 @@ export default class FielddeskQuota extends View {
     lines.push(provider === "codex" ? "Click to refresh Codex" : "Click to reread Surplus · updated by Claude Code");
     const tooltip = lines.join("\n");
     const icon = provider === "codex" ? image("icons/codex.svg") : svg("icons/claude.svg").text_color(t.muted);
-    const status = !quota ? t.dim : stale ? t.working : t.done;
+    const status = !quota ? t.dim : stale ? "#e6a94f" : "#49c49a";
     return h_flex().id(provider).role("button").flex_none().gap(5).items_center().tooltip(tooltip)
       .accessibility_label(tooltip).cursor_pointer().on_click((_event, cx) => this.refresh(cx, provider, true))
       .child(div().relative().size(13).flex_none().child(icon.size(13))
