@@ -337,14 +337,14 @@ export class CreateSpace {
       .child(icon(this.repo ? "git-branch" : "search").size(14).flex_none().text_color(this.repo ? t.foreground : t.dim))
       .child(div().flex_1().min_w(0).child(Input.new(this.query).h(30).px(0).border_0().bg(t.popover).text_size(13).text_color(t.foreground)))
       .when(Boolean(where), (el) => el
-        .child(div().flex_none().max_w(220).truncate().text_size(11.5).text_color(t.dim)
+        .child(div().flex_none().max_w(220).truncate().text_size(11.5).text_color(t.muted)
           .child(where.cloned ? tilde(where.folder, home()) : `clones to ${tilde(where.folder, home())}`))
         .child(h_flex().id("fd-new-repo-clear").role("button").accessibility_label("Clear repository").size(20).flex_none()
           .items_center().justify_center().rounded(5).text_color(t.dim).cursor_pointer()
           .hover((s) => s.bg(t.hover).text_color(t.foreground))
           .on_click((_e, cx) => this.clearRepo(cx))
           .child(icon("x").size(11))))
-      .when(!this.repo && this.reposState === "loading" && !this.repos.length, (el) => el.child(div().flex_none().text_size(11.5).text_color(t.dim).child("Loading repos…")))
+      .when(!this.repo && this.reposState === "loading" && !this.repos.length, (el) => el.child(div().flex_none().text_size(11.5).text_color(t.muted).child("Loading repos…")))
       .when(!this.repo && this.reposState === "failed", (el) => el.child(div().flex_none().text_size(11.5).text_color(t.blocked).tooltip(this.reposError ?? "").child("Couldn't list repos")));
   }
 
@@ -356,15 +356,15 @@ export class CreateSpace {
       .when(!on, (el) => el.hover((s) => s.bg(t.hover)))
       .on_click((_e, cx) => this.choose(repo, cx))
       .child(div().flex_none().max_w(220).truncate().text_size(12.5).text_color(t.foreground).child(repo.name))
-      .child(div().flex_1().min_w(0).truncate().text_size(11.5).text_color(t.dim).child(repo.owner))
-      .child(div().flex_none().max_w(200).truncate().text_size(11).text_color(where.cloned ? t.muted : t.dim)
+      .child(div().flex_1().min_w(0).truncate().text_size(11.5).text_color(t.muted).child(repo.owner))
+      .child(div().flex_none().max_w(200).truncate().text_size(11).text_color(t.muted)
         .child(where.cloned ? tilde(where.folder, home()) : "clone"));
   }
 
   resultList(t) {
     if (!this.results.length) {
       const empty = this.reposState === "ready" ? "No matching repo" : "";
-      return div().h(28).pl(22).flex().items_center().text_size(11.5).text_color(t.dim).child(empty);
+      return div().h(28).pl(22).flex().items_center().text_size(11.5).text_color(t.muted).child(empty);
     }
     return v_flex().gap(1).children(this.results.map((repo, i) => this.resultRow(t, repo, i)));
   }
@@ -388,7 +388,7 @@ export class CreateSpace {
       .child(h_flex().id("fd-new-files").gap(6).items_center().overflow_x_scroll()
         .children(this.files.map((file, i) => this.fileChip(t, file, i)))
         .child(h_flex().id("fd-new-attach").role("button").accessibility_label("Attach files").h(24).px(6).gap(4).flex_none()
-          .items_center().rounded(6).text_size(11.5).text_color(t.dim).cursor_pointer()
+          .items_center().rounded(6).text_size(11.5).text_color(t.muted).cursor_pointer()
           .hover((s) => s.bg(t.hover).text_color(t.foreground))
           .on_click((_e, cx) => this.browse(cx))
           .child(icon("plus").size(11)).child(this.files.length ? "" : "Attach")));
@@ -478,7 +478,7 @@ export class CreateSpace {
       .child(v_flex().id("fd-new-model-results").max_h(165).min_h(0).overflow_y_scrollbar()
         .child(this.modelRow(t, null, "default"))
         .children(matches.map((model) => this.modelRow(t, model, JSON.stringify([model.provider, model.id])))))
-      .when(Boolean(status), (el) => el.child(div().px(8).py(3).text_size(11.5).text_color(t.dim).child(status)));
+      .when(Boolean(status), (el) => el.child(div().px(8).py(3).text_size(11.5).text_color(t.muted).child(status)));
   }
 
   modelPicker(t, agent) {
@@ -530,7 +530,7 @@ export class CreateSpace {
     return h_flex().gap(6).items_center()
       .children(this.agents.map((agent) => this.agentTile(t, agent)))
       .child(div().flex_1())
-      .when(Boolean(this.busy), (el) => el.child(div().text_size(11.5).text_color(t.dim).child(this.busy)))
+      .when(Boolean(this.busy), (el) => el.child(div().text_size(11.5).text_color(t.muted).child(this.busy)))
       .child(h_flex().id("fd-new-create").role("button").accessibility_label("Create space").h(32).px(14).gap(8).items_center().rounded(8)
         .bg(t.solid).text_color(t.solid_foreground).text_size(12.5).font_medium()
         .when(waiting, (el) => el.opacity(0.5))
@@ -559,7 +559,7 @@ export class CreateSpace {
       .on_drop((e, cx) => { if (e.paths?.length) this.attach(e.paths, cx); })
       .child(h_flex().items_center()
         .child(div().flex_1().child(this.nameField(t)))
-        .child(div().flex_none().text_size(11).text_color(t.dim).child("esc")))
+        .child(div().flex_none().text_size(11).text_color(t.muted).child("esc")))
       .child(div().h(1).bg(t.border))
       .child(this.repoField(t))
       .when(this.showResults, (el) => el.child(this.resultList(t)))

@@ -5,7 +5,7 @@ import {
   setShared, settings, shared, spaces, terminals, theme, window as appWindow,
 } from "herdr";
 import {
-  activeRowIndex, allToggleLabel, avatarColor, avatarLetter, closeConfirm, expandAll, groupAttention, groupConnection, isExpanded, isMachineExpanded, liveSelection, machineGroups, mergeConfirm,
+  activeRowIndex, allToggleLabel, avatarColor, avatarInk, avatarLetter, closeConfirm, expandAll, groupAttention, groupConnection, isExpanded, isMachineExpanded, liveSelection, machineGroups, mergeConfirm,
   mergeSnapshot, mergeSummary, needsYou, planMerge, renamePlan, rowTail, selectState, spacesSize, tally, toggleAllSelected,
   toggleExpanded, toggleMachineExpanded, toggleSelected,
 } from "./plan.js";
@@ -237,12 +237,12 @@ export default class FielddeskSpaces extends View {
 
   header(t, all, groups, expanded, collapsed, picked, quickSwitch) {
     const label = allToggleLabel(groups, expanded);
-    return h_flex().h(31).px(10).gap(4).items_center().flex_none().text_size(11.5).text_color(t.dim)
+    return h_flex().h(31).px(10).gap(4).items_center().flex_none().text_size(11.5).text_color(t.muted)
       .child(h_flex().id("fielddesk-spaces-all").role("check_box").accessibility_label("Select all spaces").size(20).flex_none()
         .items_center().justify_center().cursor_pointer()
         .on_click((_e, cx) => { setShared(SELECTED, toggleAllSelected(picked, all)); cx.notify(); })
         .child(checkbox(t, selectState(picked, all))))
-      .child(div().flex_1().min_w(0).truncate().child("Spaces"))
+      .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).child("Spaces"))
       .when(!quickSwitch, (el) => el.child(statusButton(t, "fielddesk-check-mod-status",
         this.checkingMods ? "Checking mod status" : "Check mod status", this.checkingMods ? "…" : "↻",
         (cx) => cx.spawn((cx) => this.checkModStatus(cx))).text_size(13).w(20).px(0).justify_center()))
@@ -342,7 +342,7 @@ export default class FielddeskSpaces extends View {
       .child(h_flex().id(`fielddesk-space-pick-${space.id}`).role(shortcut ? "button" : "check_box").accessibility_label(shortcut ? `Open ${space.name} with ${shortcut}` : `Select ${space.name}`)
         .size(18).flex_none().items_center().justify_center().rounded(5)
         .when(shortcut, (el) => el.bg(t.accent).text_size(11).font_bold().text_color(t.accent_foreground).child(shortcut))
-        .when(!shortcut && !showCheck, (el) => el.bg(fill).text_size(10.5).font_bold().text_color("#ffffff").child(avatarLetter(space.name)))
+        .when(!shortcut && !showCheck, (el) => el.bg(fill).text_size(10.5).font_bold().text_color(avatarInk(fill)).child(avatarLetter(space.name)))
         .when(showCheck, (el) => el.child(checkbox(t, chosen ? "all" : "none")))
         .on_click((_e, cx) => {
           if (shortcut) return;
@@ -352,7 +352,7 @@ export default class FielddeskSpaces extends View {
         }))
       .child(div().flex_1().min_w(0).truncate().ml(5).tooltip(cached ? `${space.name} · Cached` : space.name)
         .text_color(space.active ? t.foreground : cached ? t.dim : t.muted).child(space.name))
-      .when(Boolean(tail), (el) => el.child(div().flex_none().max_w(90).truncate().text_size(11).text_color(t.dim).child(tail)))
+      .when(Boolean(tail), (el) => el.child(div().flex_none().max_w(90).truncate().text_size(11).text_color(t.muted).child(tail)))
       .when(count > 0, (el) => el.child(div().flex_none().text_size(10).text_color(t.muted)
         .tooltip(`${count} ${count === 1 ? "agent" : "agents"}`).child(String(count))))
       .when(!cached && needsYou(space.status), (el) => el.child(div().flex_none().text_color(t[space.status]).child("●")));
@@ -453,7 +453,7 @@ export default class FielddeskSpaces extends View {
     const chosen = (props()?.ids ?? []).length;
     const count = `${chosen} ${chosen === 1 ? "space" : "spaces"}`;
     const field = (label, input) => v_flex().gap(5)
-      .child(div().text_size(11.5).text_color(t.dim).child(label))
+      .child(div().text_size(11.5).text_color(t.muted).child(label))
       .child(Input.new(input).h(34).px(10).rounded(8).border_1().border_color(t.input).bg(t.background).text_size(12.8).text_color(t.foreground));
     const button = (id, label, primary, click, disabled = false) => h_flex().id(id).h(32).px(14).items_center().rounded(8)
       .border_1().border_color(primary ? t.solid : t.input).bg(primary ? t.solid : t.raised)
@@ -470,12 +470,12 @@ export default class FielddeskSpaces extends View {
       })
       .child(h_flex().items_center()
         .child(div().flex_1().text_size(15).font_semibold().child(`Rename ${count}`))
-        .child(div().text_size(11).text_color(t.dim).child("Esc")))
+        .child(div().text_size(11).text_color(t.muted).child("Esc")))
       .child(field("Prefix", this.prefix))
       .child(field("Suffix", this.suffix))
       .child(v_flex().gap(3).text_size(11.5).text_color(t.muted)
         .children(items.slice(0, 3).map((item) => div().truncate().child(`${item.from}  →  ${item.name}`)))
-        .when(items.length > 3, (el) => el.child(div().text_color(t.dim).child(`and ${items.length - 3} more`))))
+        .when(items.length > 3, (el) => el.child(div().text_color(t.muted).child(`and ${items.length - 3} more`))))
       .child(h_flex().gap(8).justify_end()
         .child(button("fielddesk-rename-cancel", "Cancel", false, () => closeOverlay(props().overlay)))
         .child(button("fielddesk-rename-apply", "Rename", true, () => this.submitRename(), !items.length)));
