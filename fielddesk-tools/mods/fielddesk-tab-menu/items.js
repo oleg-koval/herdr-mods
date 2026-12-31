@@ -88,6 +88,17 @@ export function tabMenuItems(target, agents, ctx = {}) {
 }
 
 /** The key bound to a command in keys.json, or "" (Herdr's own pseudo-key "command" is not a key). */
+const MODIFIERS = [["ctrl", "⌃", "Ctrl"], ["alt", "⌥", "Alt"], ["shift", "⇧", "Shift"], ["cmd", "⌘", "Super"]];
+
+/** "cmd-shift-t" as people read it: ⇧⌘T on a Mac, Shift+Super+T elsewhere. */
+export function shortcutLabel(keys, mac) {
+  if (!keys) return "";
+  const parts = keys.split("-");
+  const key = parts.at(-1) || "-";
+  const held = MODIFIERS.filter(([name]) => parts.slice(0, -1).includes(name)).map(([, symbol, word]) => mac ? symbol : word);
+  return [...held, key[0].toUpperCase() + key.slice(1)].join(mac ? "" : "+");
+}
+
 export function shortcutFor(bindings, command) {
   return bindings.find((b) => b.action === command && b.keys !== "command")?.keys ?? "";
 }

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { closeTargets, pinPlan, tabMenuItems, tabSessions, shortcutFor } from "./items.js";
+import { closeTargets, pinPlan, tabMenuItems, tabSessions, shortcutFor, shortcutLabel } from "./items.js";
 
 const agent = (address, extra) => ({ address, tab: "tb1", app: "claude-code", focused: false, seq: 1, tab_name: "", title: "Claude Code", ...extra });
 
@@ -89,4 +89,13 @@ test("the copy rows carry the ids and are disabled when the tab has none", () =>
   const bare = Object.fromEntries(tabMenuItems(target, []).map((i) => [i.label, i]));
   assert.equal(bare["Copy session id"].disabled, true);
   assert.equal(bare["Copy herdr session id"].disabled, true);
+});
+
+test("shortcutLabel shows Mac symbols in Apple's order and words elsewhere", () => {
+  assert.equal(shortcutLabel("cmd-shift-t", true), "⇧⌘T");
+  assert.equal(shortcutLabel("f2", true), "F2");
+  assert.equal(shortcutLabel("ctrl-tab", true), "⌃Tab");
+  assert.equal(shortcutLabel("cmd--", true), "⌘-");
+  assert.equal(shortcutLabel("ctrl-w", false), "Ctrl+W");
+  assert.equal(shortcutLabel("", true), "");
 });
