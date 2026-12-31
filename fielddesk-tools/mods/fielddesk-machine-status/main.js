@@ -1,7 +1,7 @@
 import { View, div } from "gpui-kit";
 import { Button, h_flex, v_flex } from "gpui-base";
 import { checking, closeOverlay, exec, nextCommand, openOverlay, props, theme, window as appWindow } from "herdr";
-import { cpuUsage, diskUsage, localTime, memoryPressure } from "./metrics.js";
+import { cpuUsage, diskUsage, localTime, memoryPressure, metricLevel } from "./metrics.js";
 import { healthPrompt } from "./prompt.js";
 
 const MAC_METRICS = [
@@ -30,13 +30,13 @@ function openHealthPrompt(id, value) {
 }
 
 function metric({ id, label, name }, value, t) {
-  const color = value === "Critical" ? t.blocked : value === "High" ? t.working : t.muted;
+  const color = t[metricLevel(id, value)];
   const tip = `This Mac · ${name} · ${reading(value) ?? "Unavailable"} · Troubleshoot`;
-  return Button.new(id).h(22).rounded(4).flex_none().cursor_pointer().tooltip(tip).accessibility_label(tip)
-    .hover((s) => s.bg(t.hover)).focus((s) => s.bg(t.hover))
+  return Button.new(id).h(22).rounded(4).flex_none().tab_index(0).cursor_pointer().tooltip(tip).accessibility_label(tip)
+    .hover((s) => s.bg(t.hover)).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
     .on_click(() => openHealthPrompt(id, value))
     .child(h_flex().gap(3).items_center()
-      .child(div().text_color(t.dim).child(label))
+      .child(div().text_color(t.muted).child(label))
       .child(div().text_color(color).child(reading(value) ?? "—")));
 }
 

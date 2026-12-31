@@ -16,5 +16,16 @@ export function diskUsage(stdout) {
   return value ? Number(value[1]) : null;
 }
 
+// Percentages from which a reading asks for attention: [amber, red]. A busy CPU is not a fault.
+const LIMITS = { cpu: [90, Infinity], disk: [85, 95] };
+
+export function metricLevel(id, value) {
+  if (value === "Critical") return "blocked";
+  if (value === "High") return "working";
+  const [high, critical] = LIMITS[id] ?? [Infinity, Infinity];
+  if (typeof value !== "number" || value < high) return "muted";
+  return value >= critical ? "blocked" : "working";
+}
+
 export const localTime = (date) => [date.getHours(), date.getMinutes()]
   .map((part) => String(part).padStart(2, "0")).join(":");
