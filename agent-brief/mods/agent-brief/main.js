@@ -36,6 +36,13 @@ export default class AgentBrief extends View {
         return v_flex().id(`brief-${a.address}`).px(8).py(5).rounded(7).gap(1)
           .when(a.focused, (el) => el.bg(t.selected))
           .hover((s) => s.bg(t.hover))
+          .role("button").accessibility_label(`${a.space_name} / ${a.tab_name || a.title}, ${a.status}`).cursor_pointer()
+          .tab_index(0).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
+          .on_key_down((event, cx) => {
+            if (event.key !== "enter" && event.key !== "space") return;
+            cx.stop_propagation();
+            run("agent.focus", { terminal: a.address });
+          })
           .on_click(() => run("agent.focus", { terminal: a.address }))
           .child(h_flex().gap(6).items_center()
             .child(div().w(8).h(8).rounded(4).flex_none().bg(dot))
