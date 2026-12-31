@@ -40,6 +40,12 @@ function sessionRow(t, row) {
     .when(Boolean(row.command), (el) => el.role("button")
       .accessibility_label([row.name, label, row.detail].filter(Boolean).join(", "))
       .hover((s) => s.bg(t.hover)).cursor_pointer()
+      .tab_index(0).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
+      .on_key_down((event, cx) => {
+        if (event.key !== "enter" && event.key !== "space") return;
+        cx.stop_propagation();
+        run(row.command, { terminal: row.target });
+      })
       .on_click(() => run(row.command, { terminal: row.target })))
     .when(!root, (el) => el.child(treeGuides(t, row)))
     .child(v_flex().flex_1().min_w(0)

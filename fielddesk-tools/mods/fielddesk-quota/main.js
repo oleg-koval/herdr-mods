@@ -153,14 +153,21 @@ export default class FielddeskQuota extends View {
     const icon = provider === "codex" ? image("icons/codex.svg") : svg("icons/claude.svg").text_color(t.muted);
     const status = !quota ? t.dim : stale ? "#e6a94f" : "#49c49a";
     return h_flex().id(provider).role("button").flex_none().gap(5).items_center().tooltip(tooltip)
-      .accessibility_label(tooltip).cursor_pointer().on_click((_event, cx) => this.refresh(cx, provider, true))
+      .accessibility_label(tooltip).cursor_pointer().rounded(4)
+      .tab_index(0).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
+      .on_key_down((event, cx) => {
+        if (event.key !== "enter" && event.key !== "space") return;
+        cx.stop_propagation();
+        this.refresh(cx, provider, true);
+      })
+      .on_click((_event, cx) => this.refresh(cx, provider, true))
       .child(div().relative().size(13).flex_none().child(icon.size(13))
         .child(div().absolute().right(-2).bottom(-2).size(6).rounded_full().border(1).border_color(t.chrome).bg(status)))
       .child(v_flex().flex_none().gap(2)
         .child(bar(t, style, width, remaining, barColors(t, choice, remaining, stale)))
         .when(Boolean(session), (el) => el.child(
           bar(t, "classic", width, session.remaining, barColors(t, choice, session.remaining, stale), 2))))
-      .child(div().w(29).text_right().text_color(quota && !stale ? t.foreground : t.dim).child(quota ? percent : "—"));
+      .child(div().w(29).text_right().text_color(quota && !stale ? t.foreground : t.muted).child(quota ? percent : "—"));
   }
 
   settings(t, config, width) {
@@ -243,8 +250,14 @@ export default class FielddeskQuota extends View {
       .children(PROVIDERS.filter(([id]) => config[id])
         .map(([id, name]) => this.meter(t, id, name, config.theme, width, config[`${id}Color`], config.session)))
       .child(div().id("quota-settings").role("button").size(18).flex_none().rounded(4)
-        .flex().justify_center().items_center().text_color(t.dim).hover((el) => el.bg(t.hover).text_color(t.foreground))
+        .flex().justify_center().items_center().text_color(t.muted).hover((el) => el.bg(t.hover).text_color(t.foreground))
         .tooltip("Weekly quota settings").accessibility_label("Weekly quota settings").cursor_pointer()
+        .tab_index(0).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
+        .on_key_down((event, cx) => {
+          if (event.key !== "enter" && event.key !== "space") return;
+          cx.stop_propagation();
+          this.openSettings();
+        })
         .on_click(() => this.openSettings()).child(svg("mods/workspace-chrome/settings.svg").size(13)));
   }
 }
