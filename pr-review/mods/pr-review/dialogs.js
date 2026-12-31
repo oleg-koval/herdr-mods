@@ -33,7 +33,7 @@ const shell = (t, title, body, footer, onKey, handle, overlay, onEscape) =>
     .on_key_down((e, cx) => {
       if (e.key === "escape") { if (!onEscape?.(cx)) closeOverlay(overlay); cx.stop_propagation(); } else onKey?.(e, cx);
     })
-    .child(h_flex().items_center().child(div().flex_1().text_size(15).font_semibold().text_color(t.foreground).child(title)).child(div().text_size(11).text_color(t.dim).child("Esc")))
+    .child(h_flex().items_center().child(div().flex_1().text_size(15).font_semibold().text_color(t.foreground).child(title)).child(div().text_size(11).text_color(t.muted).child("Esc")))
     .child(body)
     .child(h_flex().justify_end().gap(8).child(footer));
 
@@ -264,13 +264,13 @@ export class SetupPane {
       .child(v_flex().flex_1().min_w(0).gap(2)
         .child(div().px(8).py(4).rounded(6).border_1().border_color(over ? t.blocked : t.border).bg(t.background)
           .child(Textarea.new(this.prompts[key]).px(0).py(0).border_0().bg(t.background).text_size(12).text_color(t.foreground)))
-        .when(n > 0, (el) => el.child(div().text_size(10.5).text_color(over ? t.blocked : t.dim).child(`${n} / ${PROMPT_MAX}`))));
+        .when(n > 0, (el) => el.child(div().text_size(10.5).text_color(over ? t.blocked : t.muted).child(`${n} / ${PROMPT_MAX}`))));
   }
 
   render(t, cx) {
     const title = this.scope === "default" ? "Review setup · default for every repo" : `Review setup · ${this.scope}`;
     if (!this.data || !this.form) {
-      return shell(t, title, div().p(8).text_color(this.error ? t.blocked : t.dim).child(this.error ?? "Loading skills…"),
+      return shell(t, title, div().p(8).text_color(this.error ? t.blocked : t.muted).child(this.error ?? "Loading skills…"),
         action(t, "close", "Close", () => closeOverlay(this.overlay)), null, this.handle, this.overlay);
     }
     const info = this.skillInfo();
@@ -287,11 +287,11 @@ export class SetupPane {
           .on_click((_e, cx) => this.pick(s.command, cx))
           .child(h_flex().gap(8).items_center()
             .child(div().text_size(12.5).text_color(t.foreground).child(s.command))
-            .child(div().text_size(10.5).text_color(t.dim).child(s.source))
+            .child(div().text_size(10.5).text_color(t.muted).child(s.source))
             .child(div().flex_1())
             .child(div().text_size(10.5).text_color(s.tested ? t.done : (t.ansi3 ?? t.blocked)).child(s.tested ? "tested" : "untested")))
-          .child(div().truncate().text_size(11).text_color(t.dim).child(s.description || "no description"));
-      }) : [div().p(10).text_size(12).text_color(t.dim).child("No review skill matches")]);
+          .child(div().truncate().text_size(11).text_color(t.muted).child(s.description || "no description"));
+      }) : [div().p(10).text_size(12).text_color(t.muted).child("No review skill matches")]);
 
     const model = h_flex().gap(10).items_center().child(div().w(110).flex_none().text_size(11.5).text_color(t.muted).child("Model"))
       .child(h_flex().gap(5).children(this.data.models.map((m) => chip(t, `m-${m}`, m, this.form.model === m, (cx) => { this.form = setModel(this.form, m); cx.notify(); }))));
@@ -305,7 +305,7 @@ export class SetupPane {
       })));
     const params = fields.length
       ? v_flex().gap(7).children(values.map((f) => this.field(t, f, cx))).when(flags.length > 0, (el) => el.child(flagRow))
-      : div().text_size(11.5).text_color(t.dim).child(info?.hint ? "This skill's argument hint has no optional parameters." : "This skill declares no parameters (no argument-hint).");
+      : div().text_size(11.5).text_color(t.muted).child(info?.hint ? "This skill's argument hint has no optional parameters." : "This skill declares no parameters (no argument-hint).");
 
     const trigger = h_flex().id("skill-trigger").h(48).flex_none().px(10).gap(10).items_center().rounded(6).border_1()
       .border_color(this.open ? t.accent : t.border).bg(t.background).cursor_pointer().hover((st) => st.bg(t.hover))
@@ -313,8 +313,8 @@ export class SetupPane {
       .child(v_flex().flex_1().min_w(0).gap(1)
         .child(h_flex().gap(8).items_center()
           .child(div().text_size(12.5).text_color(t.foreground).child(info?.command ?? "Choose a review skill"))
-          .child(div().text_size(10.5).text_color(t.dim).child(info?.source ?? "")))
-        .child(div().truncate().text_size(11).text_color(t.dim).child(info?.description || "no description")))
+          .child(div().text_size(10.5).text_color(t.muted).child(info?.source ?? "")))
+        .child(div().truncate().text_size(11).text_color(t.muted).child(info?.description || "no description")))
       .child(div().text_size(10.5).text_color(info?.tested ? t.done : (t.ansi3 ?? t.blocked)).child(info ? (info.tested ? "tested" : "untested") : ""))
       .child(div().text_size(12).text_color(t.muted).child(this.open ? "▴" : "▾"));
 
@@ -325,7 +325,7 @@ export class SetupPane {
         .child(h_flex().h(30).px(10).items_center().rounded(6).border_1().border_color(t.accent).bg(t.background)
           .child(Input.new(this.search).flex_1().h_full().text_size(12.5).text_color(t.foreground)))
         .when((hidden > 0 || this.showAll) && !query.trim(), (el2) => el2.child(h_flex().gap(8).items_center()
-          .child(div().flex_1().text_size(11).text_color(t.dim).child(this.showAll ? "Showing every review skill" : `Showing skills that take a PR · ${hidden} hidden`))
+          .child(div().flex_1().text_size(11).text_color(t.muted).child(this.showAll ? "Showing every review skill" : `Showing skills that take a PR · ${hidden} hidden`))
           .child(chip(t, "show-all", this.showAll ? "only PR skills" : "show all", false, (cx) => { this.showAll = !this.showAll; cx.notify(); }))))
         .child(list))
       .child(model)
@@ -336,8 +336,8 @@ export class SetupPane {
           .child(Input.new(this.extra).flex_1().h_full().text_size(12).text_color(t.foreground))))
       .child(this.promptRow(t, "prefix", "Prefix prompt"))
       .child(this.promptRow(t, "suffix", "Suffix prompt"))
-      .child(div().text_size(11).text_color(t.dim).child(`Runs: ${commandPreview(this.form, { params: fields })}  ·  inherits ${describeSetting(inherited)}`))
-      .when(PROMPT_KEYS.some((k) => this.form[k]), (el) => el.child(div().text_size(11).text_color(t.dim)
+      .child(div().text_size(11).text_color(t.muted).child(`Runs: ${commandPreview(this.form, { params: fields })}  ·  inherits ${describeSetting(inherited)}`))
+      .when(PROMPT_KEYS.some((k) => this.form[k]), (el) => el.child(div().text_size(11).text_color(t.muted)
         .child("Prefix and suffix reach the run as instructions beside the skill, not as its arguments; the run's own rules still win.")))
       .when(info && !info.tested, (el) => el.child(div().text_size(11.5).text_color(t.ansi3 ?? t.blocked)
         .child("Untested under the unattended guard. It can fail with guard denials or \"no review file saved\"; the Why button on a failed PR shows what blocked it.")))
@@ -398,7 +398,7 @@ export class WhyPane {
   render(t, cx) {
     const title = `Why · ${this.prId}`;
     if (!this.diag) {
-      return shell(t, title, div().p(8).text_color(this.error ? t.blocked : t.dim).child(this.error ?? "Reading the run…"),
+      return shell(t, title, div().p(8).text_color(this.error ? t.blocked : t.muted).child(this.error ?? "Reading the run…"),
         action(t, "close", "Close", () => closeOverlay(this.overlay)), null, this.handle, this.overlay);
     }
     const d = this.diag;

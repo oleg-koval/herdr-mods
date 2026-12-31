@@ -2,8 +2,8 @@
 
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { agents, closeOverlay, keys, notify, panes, props, run, setShared, shared, spaces, terminals, theme } from "herdr";
-import { PINNED_KEY, shortcutFor, tabMenuItems } from "./items.js";
+import { agents, closeOverlay, keys, notify, panes, props, run, setShared, shared, spaces, terminals, theme, window as appWindow } from "herdr";
+import { PINNED_KEY, shortcutFor, shortcutLabel, tabMenuItems } from "./items.js";
 
 export default class TabMenu extends View {
   init(_props, cx) {
@@ -49,6 +49,7 @@ export default class TabMenu extends View {
     const t = theme();
     const list = this.list();
     const bindings = keys();
+    const mac = appWindow()?.platform === "macos";
     return v_flex().id("fielddesk-tab-menu").track_focus(this.handle).w_full().min_h(0).p(5).bg(t.popover).text_size(12.8)
       .on_key_down((e, cx) => {
         if (e.key === "down") this.at = this.step(list, this.at, 1);
@@ -67,6 +68,6 @@ export default class TabMenu extends View {
           .on_click((_e, cx) => this.choose(item, cx))
           .child(svg(`mods/workspace-chrome/${item.icon}.svg`).size(14).flex_none().text_color(t.muted))
           .child(div().flex_1().child(item.label))
-          .child(div().text_size(11).text_color(t.dim).child(item.command && !item.disabled && !item.args?.argv ? shortcutFor(bindings, item.command) : "")))));
+          .child(div().text_size(11).text_color(t.muted).child(item.command && !item.disabled && !item.args?.argv ? shortcutLabel(shortcutFor(bindings, item.command), mac) : "")))));
   }
 }

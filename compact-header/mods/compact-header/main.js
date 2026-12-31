@@ -26,6 +26,13 @@ function attention(t) {
     .bg(t.raised).text_color(t.blocked).hover(s => s.bg(t.hover))
     .tooltip("Go to the first agent that needs you")
     .on_mouse_down("left", (_event, cx) => cx.stop_propagation())
+    .role("button").accessibility_label(`${label}. Go to the first`).cursor_pointer()
+    .tab_index(0).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
+    .on_key_down((event, cx) => {
+      if (event.key !== "enter" && event.key !== "space") return;
+      cx.stop_propagation();
+      run("agent.focus", { terminal: first.address });
+    })
     .on_click(() => run("agent.focus", { terminal: first.address }))
     .child(div().size(6).rounded(3).bg(t.blocked))
     .child(label);

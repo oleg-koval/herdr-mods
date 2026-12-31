@@ -137,7 +137,7 @@ export default class ModManager extends View {
         .child(Checkbox.new(`${key}-required`).checked(pinned).tab_index(0)
           .accessibility_label(`Keep ${row.title} on my required list`)
           .tooltip(pinned ? "Remove from my required list" : "Add to my required list")
-          .size(26).items_center().justify_center().rounded(4).cursor_pointer()
+          .size(26).flex().items_center().justify_center().rounded(4).cursor_pointer()
           .hover((s) => s.bg(t.hover)).focus((s) => s.border_1().border_color(t.accent))
           .on_change((selected, cx) => {
             const saved = required.filter((item) => item !== key);
@@ -223,7 +223,7 @@ export default class ModManager extends View {
         this.descending = this.sort === key && !this.descending;
         this.sort = key;
         cx.notify();
-      });
+      }).px(0).justify_start();
     const actionWidth = rows.some((row) => row.canEnable || row.canUpdate || row.canDisable)
       ? 192 : this.kind === "layout" ? 64 : 0;
     return v_flex().size_full().p(16).gap(10).bg(t.background).text_color(t.foreground).text_size(13)
@@ -248,7 +248,7 @@ export default class ModManager extends View {
         .child(div().w(packWidth).flex_none().child(sortHeader("pack", "Pack")))
         .child(div().w(sourceWidth).flex_none().child(sortHeader("source", "Source")))
         .child(div().w(statusWidth).flex_none().child(sortHeader("enabled", "Status")))
-        .child(div().w(checklistWidth).flex_none().text_center().child("My checklist"))
+        .child(div().w(checklistWidth).flex_none().text_center().child("Required"))
         .when(actionWidth > 0, (el) => el.child(div().w(actionWidth).flex_none()))))
       .child(v_flex().id("mod-manager-list").flex_1().min_h(0).overflow_y_scrollbar()
         .when(rows.length === 0, (el) => el.child(div().p(12).text_color(t.muted).child(this.emptyMessage(query))))

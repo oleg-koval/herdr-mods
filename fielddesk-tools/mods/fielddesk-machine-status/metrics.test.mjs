@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cpuUsage, diskUsage, localTime, memoryPressure } from "./metrics.js";
+import { cpuUsage, diskUsage, localTime, memoryPressure, metricLevel } from "./metrics.js";
 import { healthPrompt } from "./prompt.js";
 
 test("CPU use comes from the one-second sample and preserves zero", () => {
@@ -35,4 +35,12 @@ test("troubleshooting prompts use the reading and focus on the selected metric",
   assert.match(healthPrompt("disk", null).text, /reported unavailable.*Verify free space/);
   assert.match(healthPrompt("disk", "95%").text, /Ask before stopping processes, deleting files, or changing settings/);
   assert.equal(healthPrompt("constructor"), null);
+});
+
+test("a nearly full disk or a busy CPU stands out, and unknown readings stay quiet", () => {
+  assert.deepEqual([84, 85, 94, 95].map((value) => metricLevel("disk", value)), ["muted", "working", "working", "blocked"]);
+  assert.deepEqual([89, 90, 100].map((value) => metricLevel("cpu", value)), ["muted", "working", "working"]);
+  assert.deepEqual(["Normal", "High", "Critical"].map((value) => metricLevel("memory", value)), ["muted", "working", "blocked"]);
+  assert.equal(metricLevel("disk", null), "muted");
+  assert.equal(metricLevel("cpu", undefined), "muted");
 });

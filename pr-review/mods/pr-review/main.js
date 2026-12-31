@@ -431,7 +431,7 @@ export default class PrReview extends View {
       .when(!on, (el) => el.hover((s) => s.bg(t.hover)))
       .on_click((_e, cx) => { this.sel = i; this.input.focus(); cx.notify(); });
     const now = Date.now();
-    const text = (top, bottom, tone = t.dim) =>
+    const text = (top, bottom, tone = t.muted) =>
       v_flex().flex_1().min_w(0).gap(2).justify_center().child(top).child(div().truncate().text_size(11).text_color(tone).child(bottom));
 
     if (row.kind === "pr") {
@@ -442,7 +442,7 @@ export default class PrReview extends View {
         .child(div().flex_1().min_w(0).truncate().text_size(13).text_color(t.foreground).child(p.title ?? ""));
       const approval = this.approvals[p.id];
       const lead = approveLabel(approval);
-      const tone = approval?.state === "failed" ? t.blocked : approval ? t.working ?? t.muted : t.dim;
+      const tone = approval?.state === "failed" ? t.blocked : approval ? t.working ?? t.muted : t.muted;
       return base.child(div().w(14).flex_none().text_color(t[meta.tone] ?? t.dim).child(meta.glyph))
         .child(text(top, lead ? `${lead} · ${prSubtitle(p, now)}` : prSubtitle(p, now), tone)).child(this.rowButtons(t, row, i));
     }
@@ -499,7 +499,7 @@ export default class PrReview extends View {
         .when(this.view !== v, (el) => el.hover((s) => s.bg(t.hover)))
         .on_click((_e, cx) => this.setView(v, cx))
         .child(div().flex_1().child(VIEW_LABEL[v]))
-        .child(div().text_size(11).text_color(t.dim).child(snap ? String(viewCount(snap, v)) : ""));
+        .child(div().text_size(11).text_color(t.muted).child(snap ? String(viewCount(snap, v)) : ""));
     const small = (text, color) => div().text_size(11).truncate().text_color(color ?? t.muted).child(text);
     const warn = t.ansi3 ?? t.blocked;
 
@@ -516,7 +516,7 @@ export default class PrReview extends View {
         : small(running));
       status.push(small(`${money(snap.cost_today)} today · ${snap.runs_today} runs`));
       if (snap.denials_today > 0) status.push(small(`${snap.denials_today} guard denials`, warn));
-      for (const m of [miniStatus("DM", snap.dm), miniStatus("Team", snap.team)]) status.push(small(m.text, t[m.tone] ?? t.dim));
+      for (const m of [miniStatus("DM", snap.dm), miniStatus("Team", snap.team)]) status.push(small(m.text, t[m.tone] ?? t.muted));
     }
     const failed = snap ? failedCount(snap) : 0;
     const act = (id, label, argv) =>
@@ -557,8 +557,8 @@ export default class PrReview extends View {
       const mins = Math.floor((now - this.okAt) / 60000);
       notes.push({ text: `couldn't refresh: ${this.error} · data from ${mins < 1 ? "under a minute" : `${mins}m`} ago`, color: t.ansi3 ?? t.blocked });
     }
-    if (this.note) notes.push({ text: this.note.text, color: t[this.note.tone] ?? t.dim });
-    for (const r of this.results) notes.push({ text: `${r.ref}: ${r.outcome}`, color: t[r.tone] ?? t.dim });
+    if (this.note) notes.push({ text: this.note.text, color: t[this.note.tone] ?? t.muted });
+    for (const r of this.results) notes.push({ text: `${r.ref}: ${r.outcome}`, color: t[r.tone] ?? t.muted });
     const lines = notes.map((n, i) => div().id(`note-${i}`).px(14).py(5).text_size(11).truncate().text_color(n.color).child(n.text));
     if (this.confirm) {
       lines.push(h_flex().id("approve-confirm").px(14).py(5).gap(8).items_center()
@@ -577,13 +577,13 @@ export default class PrReview extends View {
 
     let body;
     if (!snap) {
-      body = div().p(24).text_size(13).text_color(this.error ? t.blocked : t.dim).child(this.error ?? "Loading…");
+      body = div().p(24).text_size(13).text_color(this.error ? t.blocked : t.muted).child(this.error ?? "Loading…");
     } else if (!rows.length) {
       const empty = this.query.trim()
         ? `No match for "${this.query.trim()}"`
         : this.view === "setup" ? "No repos known yet"
         : this.view === "needs" ? "Nothing needs you" : this.view === "running" ? "Nothing is being reviewed now" : `No ${VIEW_LABEL[this.view].toLowerCase()} yet`;
-      body = div().p(24).text_size(13).text_color(t.dim).child(empty);
+      body = div().p(24).text_size(13).text_color(t.muted).child(empty);
     } else {
       body = v_flex().children(page.slice.map((row, i) => this.line(t, row, page.page * this.pageSize + i, page.page * this.pageSize + i === this.sel)));
     }
@@ -604,7 +604,7 @@ export default class PrReview extends View {
       .items_center()
       .border_t(1)
       .border_color(t.border)
-      .child(div().flex_1().text_size(11).text_color(t.dim).child(
+      .child(div().flex_1().text_size(11).text_color(t.muted).child(
         `${page.total ? `${page.from}-${page.to} of ${page.total}` : ""}${this.view === "repos" && snap ? `${page.total ? " · " : ""}type owner/repo in the filter to add a repo` : ""}`,
       ))
       .when(page.pages > 1, (el) =>
@@ -622,7 +622,7 @@ export default class PrReview extends View {
           .child(h_flex().flex_1().h(32).px(10).items_center().rounded(8).border_1().border_color(t.accent).bg(t.background)
             .child(Input.new(this.input).flex_1().h_full().text_size(12.8).text_color(t.foreground)))
           .when(approveAll, (el) => el.child(approveAll))
-          .child(div().text_size(11).text_color(t.dim).child(next)),
+          .child(div().text_size(11).text_color(t.muted).child(next)),
       )
       .children(this.banner(t))
       .child(

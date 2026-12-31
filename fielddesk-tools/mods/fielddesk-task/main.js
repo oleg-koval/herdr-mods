@@ -60,8 +60,16 @@ export default class Task extends View {
 
   render() {
     const t = theme();
-    const button = (id, label, click) => div().id(id).role("button").px(10).py(6)
-      .rounded(5).bg(t.surface).hover((s) => s.bg(t.hover)).cursor_pointer().on_click(click).child(label);
+    const button = (id, label, click, primary = false) => div().id(id).role("button").px(10).py(6)
+      .rounded(5).border_1().border_color(primary ? t.solid : t.input)
+      .bg(primary ? t.solid : t.raised).text_color(primary ? t.solid_foreground : t.foreground)
+      .tab_index(0).focus((s) => s.border_color(t.accent)).hover((s) => s.opacity(0.88)).cursor_pointer()
+      .on_key_down((event, cx) => {
+        if (event.key !== "enter" && event.key !== "space") return;
+        cx.stop_propagation();
+        click(event, cx);
+      })
+      .on_click(click).child(label);
     return v_flex().id("fielddesk-task").w_full().p(16).gap(10).bg(t.popover).text_color(t.foreground).text_size(13)
       .child(div().text_size(15).font_semibold().child("New task"))
       .child(div().text_color(t.muted).child("Create a worktree and open a named tab in this project."))
@@ -69,6 +77,6 @@ export default class Task extends View {
       .when(Boolean(this.error), (el) => el.child(div().text_color(t.blocked).child(this.error)))
       .child(h_flex().justify_end().gap(8)
         .when(!this.busy, (el) => el.child(button("task-cancel", "Cancel", () => closeOverlay(props().overlay))))
-        .child(button("task-create", this.busy ? "Creating…" : "Open task", (_e, cx) => this.submit(cx))));
+        .child(button("task-create", this.busy ? "Creating…" : "Open task", (_e, cx) => this.submit(cx), true)));
   }
 }

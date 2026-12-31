@@ -248,6 +248,17 @@ export function avatarLetter(name) {
   return EMOJI_START.exec(name)?.[0] ?? ([...name][0]?.toUpperCase() ?? "?");
 }
 
+const linear = (channel) => channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+
+/** Letter colour with the higher contrast on a mark's fill; fills are pastel in dark themes. */
+export function avatarInk(fill) {
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(fill);
+  if (!hex) return "#ffffff";
+  const [r, g, b] = hex.slice(1).map((part) => linear(parseInt(part, 16) / 255));
+  // 0.179 is where black and white text contrast equally.
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#101114" : "#ffffff";
+}
+
 const PALETTE = ["ansi6", "ansi3", "ansi4", "ansi5", "ansi2", "ansi1"];
 
 /** A stored colour (a theme name or hex), else one by position so neighbours differ. */

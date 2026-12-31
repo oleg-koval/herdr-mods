@@ -279,15 +279,21 @@ export default class CacheExpiry extends View {
       .child(h_flex().id("cache-expiry-status").role("button").accessibility_label(`Cache sessions. ${tooltip}`)
         .tooltip(tooltip).h(24).px(6).gap(5).items_center().rounded(4)
         .text_color(t.muted).hover((st) => st.bg(t.hover).text_color(t.foreground)).cursor_pointer()
+        .tab_index(0).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
+        .on_key_down((event, cx) => {
+          if (event.key !== "enter" && event.key !== "space") return;
+          cx.stop_propagation();
+          run("mod.open", { name: "cache-expiry" });
+        })
         .on_click(() => run("mod.open", { name: "cache-expiry" }))
-        .child(svg("mods/workspace-chrome/layers.svg").size(16))
+        .child(svg("mods/workspace-chrome/clock.svg").size(16))
         .child(div().size(8).rounded_full().bg(dot)));
   }
 
   dialog(t, c) {
     const tab = (id, label) => div().id(`ce-page-${id}`).px(12).py(4).rounded(6).cursor_pointer().text_size(12.5)
       .when(this.page === id, (el) => el.bg(t.raised).text_color(t.foreground))
-      .when(this.page !== id, (el) => el.text_color(t.dim).hover((s) => s.text_color(t.foreground)))
+      .when(this.page !== id, (el) => el.text_color(t.muted).hover((s) => s.text_color(t.foreground)))
       .on_click((_e, cx) => { this.page = id; this.armed = null; cx.notify(); })
       .child(label);
     return v_flex().size_full().bg(t.popover).text_color(t.foreground)
@@ -307,14 +313,14 @@ export default class CacheExpiry extends View {
     const summary = rows.length === all.length ? rowsSummary(all)
       : rows.length ? `${rows.length} of ${all.length} match · ${rowsSummary(rows)}` : `0 of ${all.length} match`;
     return v_flex().flex_1().min_h(0).px(20).pb(20).gap(8)
-      .child(div().text_size(12.5).text_color(t.dim).child(summary))
+      .child(div().text_size(12.5).text_color(t.muted).child(summary))
       .child(this.gradient(t, c))
       .child(this.searchBar(t, grouped))
       .child(v_flex().id("ce-sessions").flex_1().min_h(0).gap(2).overflow_y_scrollbar()
-        .when(all.length > 0 && rows.length === 0, (el) => el.child(div().py(16).text_size(12.5).text_color(t.dim)
+        .when(all.length > 0 && rows.length === 0, (el) => el.child(div().py(16).text_size(12.5).text_color(t.muted)
           .text_center().child(`No tab or space matches “${query}”`)))
         .children(grouped ? this.groupedRows(t, rows, query) : rows.map((r) => this.sessionRow(t, r, r.where))))
-      .child(div().pt(4).text_size(11.5).text_color(t.dim)
+      .child(div().pt(4).text_size(11.5).text_color(t.muted)
         .child("Restart with handover saves, clears and resumes in the same tab. You can also use those controls individually."))
       .child(h_flex().justify_end().pt(4)
         .child(this.button(t, "ce-done", "Done", () => closeOverlay(this.overlay))));
@@ -323,7 +329,7 @@ export default class CacheExpiry extends View {
   searchBar(t, grouped) {
     const mode = (id, label, on) => div().id(`ce-view-${id}`).px(10).py(3).rounded(6).cursor_pointer().text_size(12)
       .when(grouped === on, (el) => el.bg(t.raised).text_color(t.foreground))
-      .when(grouped !== on, (el) => el.text_color(t.dim).hover((s) => s.text_color(t.foreground)))
+      .when(grouped !== on, (el) => el.text_color(t.muted).hover((s) => s.text_color(t.foreground)))
       .on_click(() => setShared(GROUPED, on || null))
       .child(label);
     return h_flex().gap(8).items_center()
@@ -346,7 +352,7 @@ export default class CacheExpiry extends View {
         .on_click((_e, cx) => { this.collapsed = { ...this.collapsed, [g.space]: !this.collapsed[g.space] }; cx.notify(); })
         .child(div().flex_none().w(10).text_size(11).child(open ? "▾" : "▸"))
         .child(div().flex_none().text_size(12.5).font_semibold().child(g.space))
-        .child(div().flex_1().min_w(0).text_size(11.5).text_color(t.dim).truncate()
+        .child(div().flex_1().min_w(0).text_size(11.5).text_color(t.muted).truncate()
           .child(`${g.rows.length} · ${g.summary}`));
       return [header, ...(open ? g.rows.map((r) => this.sessionRow(t, r, r.tab)) : [])];
     });
@@ -369,7 +375,7 @@ export default class CacheExpiry extends View {
           .child(div().text_size(13).truncate().child(title))
           .child(h_flex().gap(6).items_center().min_w(0)
             .when(r.context !== null, (el) => el.child(this.contextPill(t, r)))
-            .child(div().flex_1().min_w(0).text_size(11.5).text_color(t.dim).truncate().child(`${r.app} · ${detail}`)))))
+            .child(div().flex_1().min_w(0).text_size(11.5).text_color(t.muted).truncate().child(`${r.app} · ${detail}`)))))
       .child(div().flex_none().w(48).h(6).rounded(3).bg(t.hover).overflow_hidden()
         .child(div().h_full().rounded(3).w(Math.round(48 * fill)).bg(r.color ?? t.muted)))
       .child(h_flex().flex_none().gap(4).items_center()
@@ -512,7 +518,7 @@ export default class CacheExpiry extends View {
     const minTokens = (c) => c.minTokens;
     const compactTokens = (c) => c.compactTokens;
     return v_flex().flex_1().min_h(0).px(20).pb(20).gap(2)
-      .child(div().pb(8).text_size(12.5).text_color(t.dim).child("Claude and Codex prompt-cache expiry, and observed Codex cache hits."))
+      .child(div().pb(8).text_size(12.5).text_color(t.muted).child("Claude and Codex prompt-cache expiry, and observed Codex cache hits."))
       .child(this.gradient(t, c))
       .child(this.row(t, "Cooling circles", "Idle and done circles in Agent Brief cool from hot to cold.",
         this.toggle(t, "ce-circles", c.circle.enabled, flip(KEYS.circles, (s) => s.circle.enabled))))
@@ -551,7 +557,7 @@ export default class CacheExpiry extends View {
       .child(h_flex().h(10).rounded(5).overflow_hidden().children(
         Array.from({ length: steps }, (_, i) => div().flex_1().h_full().bg(mixHex(c.circle.hot, c.circle.cold, i / (steps - 1)))),
       ))
-      .child(h_flex().text_size(11).text_color(t.dim)
+      .child(h_flex().text_size(11).text_color(t.muted)
         .child(div().flex_1().child("just used"))
         .child(div().child(c.ttlAuto ? "cold when the provider's cache expires" : `cold at ${c.ttlMinutes} min`)));
   }
@@ -560,7 +566,7 @@ export default class CacheExpiry extends View {
     return h_flex().w_full().gap(16).py(10).items_center().border_b(1).border_color(t.border)
       .child(v_flex().flex_1().min_w(0).gap(2)
         .child(div().text_size(13.5).child(title))
-        .when(Boolean(about), (el) => el.child(div().text_size(12).text_color(t.dim).child(about))))
+        .when(Boolean(about), (el) => el.child(div().text_size(12).text_color(t.muted).child(about))))
       .child(div().flex_none().child(control));
   }
 

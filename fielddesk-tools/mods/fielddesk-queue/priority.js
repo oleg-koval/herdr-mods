@@ -31,6 +31,11 @@ export function queueGroups(list) {
   });
 }
 
+// Stopped agents are history: the heading counts what is still there, as the status bar does.
+export function liveCount(groups) {
+  return groups.reduce((sum, { status, rows }) => status === "stopped" ? sum : sum + rows.length, 0);
+}
+
 export function navigationOrder(groups) {
   return [...new Set(groups.flatMap(({ status, rows }) =>
     status === "stopped" ? [] : rows.map(({ address }) => address)))];

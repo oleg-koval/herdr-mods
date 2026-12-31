@@ -1,7 +1,7 @@
 import { View, div } from "gpui-kit";
 import { Button, h_flex, v_flex } from "gpui-base";
 import { checking, closeOverlay, exec, nextCommand, openOverlay, props, theme, window as appWindow } from "herdr";
-import { cpuUsage, diskUsage, localTime, memoryPressure } from "./metrics.js";
+import { cpuUsage, diskUsage, localTime, memoryPressure, metricLevel } from "./metrics.js";
 import { healthPrompt } from "./prompt.js";
 
 const MAC_METRICS = [
@@ -22,6 +22,12 @@ async function readMetric({ command, args, parse }) {
   }
 }
 
+// The window is still null when Herdr starts this mod at launch, so wait for it before deciding.
+async function onMac(cx) {
+  while (!appWindow()) await cx.sleep(250);
+  return appWindow().platform === "macos";
+}
+
 const reading = (value) => typeof value === "number" ? `${value}%` : value ?? null;
 
 function openHealthPrompt(id, value) {
@@ -30,13 +36,13 @@ function openHealthPrompt(id, value) {
 }
 
 function metric({ id, label, name }, value, t) {
-  const color = value === "Critical" ? t.blocked : value === "High" ? t.working : t.muted;
+  const color = t[metricLevel(id, value)];
   const tip = `This Mac · ${name} · ${reading(value) ?? "Unavailable"} · Troubleshoot`;
-  return Button.new(id).h(22).rounded(4).flex_none().cursor_pointer().tooltip(tip).accessibility_label(tip)
-    .hover((s) => s.bg(t.hover)).focus((s) => s.bg(t.hover))
+  return Button.new(id).h(22).rounded(4).flex_none().tab_index(0).cursor_pointer().tooltip(tip).accessibility_label(tip)
+    .hover((s) => s.bg(t.hover)).focus((s) => s.bg(t.hover).border_1().border_color(t.accent))
     .on_click(() => openHealthPrompt(id, value))
     .child(h_flex().gap(3).items_center()
-      .child(div().text_color(t.dim).child(label))
+      .child(div().text_color(t.muted).child(label))
       .child(div().text_color(color).child(reading(value) ?? "—")));
 }
 
@@ -56,8 +62,8 @@ export default class FielddeskMachineStatus extends View {
         await cx.sleep(1000);
       }
     });
-    if (appWindow()?.platform !== "macos") return;
-    cx.spawn(async () => {
+    cx.spawn(async (cx) => {
+      if (!(await onMac(cx))) return;
       for (;;) {
         const id = await nextCommand();
         const index = MAC_METRICS.findIndex((entry) => entry.id === id);
@@ -65,6 +71,7 @@ export default class FielddeskMachineStatus extends View {
       }
     });
     cx.spawn(async (cx) => {
+      if (!(await onMac(cx))) return;
       for (;;) {
         if (appWindow()?.visible) {
           this.samples = await Promise.all(MAC_METRICS.map(readMetric));

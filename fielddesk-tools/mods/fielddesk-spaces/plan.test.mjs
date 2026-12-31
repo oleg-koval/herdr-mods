@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  activeRowIndex, allToggleLabel, avatarColor, avatarLetter, closeConfirm, expandAll, groupAttention, groupConnection, isExpanded, isMachineExpanded, liveSelection, machineGroups, mergeConfirm,
+  activeRowIndex, allToggleLabel, avatarColor, avatarInk, avatarLetter, closeConfirm, expandAll, groupAttention, groupConnection, isExpanded, isMachineExpanded, liveSelection, machineGroups, mergeConfirm,
   mergeSnapshot, mergeSummary, planMerge, renamePlan, renamed, rowTail, selectState, spacesSize, tally, toggleAllSelected,
   toggleExpanded, toggleMachineExpanded, toggleSelected,
 } from "./plan.js";
@@ -238,4 +238,10 @@ test("short lists give height back while long or constrained lists keep the regu
   assert.deepEqual(spacesSize(720, 20, false, 1), { weight: 2 });
   assert.deepEqual(spacesSize(300, 6, false, 1), { weight: 2 });
   assert.deepEqual(spacesSize(300, 6, false, 0.5), { px: 230 });
+});
+
+test("avatar letters are dark on pastel fills and white on deep ones", () => {
+  for (const pastel of ["#8cbdc3", "#d8be87", "#96b2d7", "#b5a2ce", "#a6bd91", "#dc8c95"]) assert.equal(avatarInk(pastel), "#101114");
+  assert.equal(avatarInk("#1f3a5f"), "#ffffff");
+  assert.equal(avatarInk("accent"), "#ffffff");
 });
