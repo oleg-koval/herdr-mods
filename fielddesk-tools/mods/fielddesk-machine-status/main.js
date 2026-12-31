@@ -22,6 +22,12 @@ async function readMetric({ command, args, parse }) {
   }
 }
 
+// The window is still null when Herdr starts this mod at launch, so wait for it before deciding.
+async function onMac(cx) {
+  while (!appWindow()) await cx.sleep(250);
+  return appWindow().platform === "macos";
+}
+
 const reading = (value) => typeof value === "number" ? `${value}%` : value ?? null;
 
 function openHealthPrompt(id, value) {
@@ -56,8 +62,8 @@ export default class FielddeskMachineStatus extends View {
         await cx.sleep(1000);
       }
     });
-    if (appWindow()?.platform !== "macos") return;
-    cx.spawn(async () => {
+    cx.spawn(async (cx) => {
+      if (!(await onMac(cx))) return;
       for (;;) {
         const id = await nextCommand();
         const index = MAC_METRICS.findIndex((entry) => entry.id === id);
@@ -65,6 +71,7 @@ export default class FielddeskMachineStatus extends View {
       }
     });
     cx.spawn(async (cx) => {
+      if (!(await onMac(cx))) return;
       for (;;) {
         if (appWindow()?.visible) {
           this.samples = await Promise.all(MAC_METRICS.map(readMetric));
