@@ -22,7 +22,7 @@ Follow agents from a queue, inspect their session tree and copy a handoff withou
 
 **Mods and Layouts** (`fielddesk-mod-manager`)
 
-![Installed mods with their sources, sync status, checklist and controls](screenshots/fielddesk-mod-manager.png)
+![Installed mods with their sources, sync status, Required checkboxes and controls](screenshots/fielddesk-mod-manager.png)
 
 ## Setup
 

@@ -2,7 +2,7 @@
 
 See every Claude Code and Codex session in [Herdr Desktop](https://github.com/herdrdev/herdr-app) by prompt-cache temperature and context size, and act on it: compact, save a handover, clear, and apply the handover to the fresh conversation.
 
-![Sessions list: each session's cache temperature, context size, and Compact, Handover, Clear and Apply buttons](screenshots/sessions.png)
+![Sessions list: each session's cache temperature, context size, and Compact, Handover, Apply and Restart buttons](screenshots/sessions.png)
 
 | Toolbar dot (focused tab) | Settings |
 | --- | --- |
