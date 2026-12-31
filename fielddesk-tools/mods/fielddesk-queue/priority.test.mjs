@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blockedRecords, navigationOrder, queueAgentName, queueGroups, queueHelpers, queueOwners, urgentBlock, urgentHeight, URGENT_ROW_HEIGHT } from "./priority.js";
+import { blockedRecords, liveCount, navigationOrder, queueAgentName, queueGroups, queueHelpers, queueOwners, urgentBlock, urgentHeight, URGENT_ROW_HEIGHT } from "./priority.js";
 
 test("urgent placement opts in with the expected mod and props", () => {
   const block = { id: "fielddesk-urgent", content: { mod: "fielddesk-queue", props: { urgent: true } }, hidden: true };
@@ -66,4 +66,10 @@ test("blocked workers and records can belong to an attached plain terminal", () 
   ]);
   assert.deepEqual(blockedRecords(terms, [...owners.values(), ...helpers]).map(({ address, pane, name, space }) =>
     [address, pane, name, space]), [["t1", "p1", "Review", "docs"]]);
+});
+
+test("the heading counts live agents and leaves stopped ones out", () => {
+  const groups = queueGroups([{ status: "working" }, { status: "idle" }, { status: "stopped" }, { status: "stopped" }]);
+  assert.equal(liveCount(groups), 2);
+  assert.equal(liveCount(queueGroups([{ status: "stopped" }])), 0);
 });

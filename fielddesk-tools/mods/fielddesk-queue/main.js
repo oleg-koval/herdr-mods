@@ -3,7 +3,7 @@ import { h_flex, v_flex } from "gpui-base";
 import { agents, appHome, layout, machines, panes, props, readTextFile, run, setAgentOrder, setShared, shared, spaces, terminals, theme } from "herdr";
 import { cacheDot, queueRowName, rowDetail } from "./row.js";
 import { DEFAULT_CONTEXT_LABEL, contextLabelFrom } from "./label.js";
-import { blockedRecords, navigationOrder, queueAgentName, queueGroups, queueHelpers, queueOwners, sections, urgentBlock, urgentHeight, URGENT_ROW_HEIGHT } from "./priority.js";
+import { blockedRecords, liveCount, navigationOrder, queueAgentName, queueGroups, queueHelpers, queueOwners, sections, urgentBlock, urgentHeight, URGENT_ROW_HEIGHT } from "./priority.js";
 
 // The second line names the space and, when the session keeps one, its context label. The dot
 // before the name is Cache Expiry's cooling colour (hover for the idle time); without that mod
@@ -113,18 +113,18 @@ export default class Attention extends View {
     const queue = queueGroups([...visible, ...records, ...recent.reverse().map(([, entry]) => entry)]);
     if (block) setAgentOrder(navigationOrder(queue));
     const groups = block ? queue.filter(({ status }) => status !== "blocked") : queue;
-    const count = groups.reduce((sum, group) => sum + group.rows.length, 0);
+    const count = liveCount(groups);
     const disclosures = shared(DISCLOSURES) ?? {};
     return v_flex().id("fielddesk-attention").size_full().bg(t.chrome).p(12).gap(8).text_size(13)
       .child(h_flex().flex_none().justify_between().items_center().px(2)
         .child(div().text_color(t.foreground).text_size(15).child("Attention"))
         .child(div().text_color(t.muted).text_size(11).child(`${count} ${count === 1 ? "agent" : "agents"}`)))
-      .when(!count, (el) => el.child(div().text_color(t.muted).child(blocked.length ? "No other agents reporting status" : "No agents reporting status")))
+      .when(!groups.length, (el) => el.child(div().text_color(t.muted).child(blocked.length ? "No other agents reporting status" : "No agents reporting status")))
       .child(v_flex().id("fielddesk-queue-list").flex_1().min_h(0).gap(4).overflow_y_scrollbar()
         .children(groups.map(({ status, label, rows }) => {
           const expanded = status === "blocked" || (disclosures[status] ?? status === "working");
           const heading = h_flex().id(`fielddesk-queue-${status}`).h(28).px(8).gap(6).flex_none()
-            .items_center().rounded(5).text_size(11).text_color(t[status] ?? t.muted)
+            .items_center().rounded(5).text_size(11).text_color(status === "idle" ? t.muted : t[status] ?? t.muted)
             .when(status !== "blocked", (el) => el.child(div().w(10).child(expanded ? "▾" : "›")))
             .child(div().flex_1().child(label))
             .child(div().child(String(rows.length)));
