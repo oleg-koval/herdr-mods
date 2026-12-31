@@ -1,0 +1,66 @@
+{
+  "before": "6af1b06ebb58f52d801932dbdf7b50e4fbfda903",
+  "after": "9e78149bb32fc8bebe2b31057820c6bdf5a4e8d3",
+  "parts": [
+    {
+      "name": "Toolbar icons",
+      "desktop_before": "toolbar-before.png",
+      "desktop_after": "toolbar-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Status bar after a cold start",
+      "desktop_before": "status-before.png",
+      "desktop_after": "status-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Spaces and Attention",
+      "desktop_before": "sidebar-before.png",
+      "desktop_after": "sidebar-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "New task",
+      "desktop_before": "task-before.png",
+      "desktop_after": "task-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Tab menu",
+      "desktop_before": "tabmenu-before.png",
+      "desktop_after": "tabmenu-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Lid sleep menu",
+      "desktop_before": "lidmenu-before.png",
+      "desktop_after": "lidmenu-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Mods and Layouts",
+      "desktop_before": "modmanager-before.png",
+      "desktop_after": "modmanager-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Cache sessions",
+      "desktop_before": "cache-before.png",
+      "desktop_after": "cache-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "Cache settings",
+      "desktop_before": "cacheset-before.png",
+      "desktop_after": "cacheset-after.png",
+      "mobile_applicable": false
+    },
+    {
+      "name": "PR review board",
+      "desktop_before": "board-before.png",
+      "desktop_after": "board-after.png",
+      "mobile_applicable": false
+    }
+  ]
+}
